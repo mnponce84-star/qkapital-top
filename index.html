@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QKapital Top Producers</title>
+<meta name="theme-color" content="#e9edef">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="QK Top">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@font-face { font-family: 'QK Oswald'; src: url('fonts/oswald-medium-italic.ttf') format('truetype'); font-weight: 500; font-style: italic; font-display: block; }
+:root { --bg: #e9edef; --navy: #0d1821; --red: #c52128; --muted: #5f6770; --line: #d5dade; --card: #ffffff;
+  --display: 'QK Oswald', 'Oswald', 'Arial Narrow', sans-serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--navy); font-family: var(--sans); -webkit-text-size-adjust: 100%; }
+body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+.disp { font-family: var(--display); font-style: italic; font-weight: 500; text-transform: uppercase; }
+.red { color: var(--red); }
+
+/* Splash */
+#splash { position: fixed; top: 0; left: 0; right: 0; height: 100vh; z-index: 50; background: radial-gradient(circle at 50% 50%, #ffffff 0%, #f3f5f7 38%, #e9edef 75%); overflow: hidden; transition: opacity .5s ease, visibility .5s; }
+#splash.out { opacity: 0; visibility: hidden; }
+.sp-stage { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.sp-x, .sp-y { position: absolute; left: 0; top: 0; }
+.sp-circle { position: absolute; left: -46px; top: -46px; width: 92px; height: 92px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 22px rgba(197,33,40,.22); }
+.sp-circle img { height: 64%; width: auto; display: block; margin-top: 4%; }
+.sp-logo { position: absolute; left: 50%; top: 50%; width: 200px; max-width: 56vw; height: auto; transform: translate(-50%, -50%); opacity: 0; }
+.sp-text { position: absolute; left: 0; right: 0; bottom: calc(58px + env(safe-area-inset-bottom)); text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.15; }
+.sp-text .a { display: block; font-weight: 700; font-size: 23px; color: #2b333b; letter-spacing: -.01em; }
+.sp-text .b { display: block; font-weight: 400; font-size: 21px; color: #6b7480; }
+@media (prefers-reduced-motion: no-preference) {
+  .sp-x { animation: ballx 1.9s linear both; }
+  .sp-y { animation: bally 1.9s both; }
+  .sp-circle { animation: roll 1.9s linear both; }
+  .sp-logo { animation: logoin .65s 1.75s cubic-bezier(.2,1.3,.4,1) both; }
+  .sp-text { animation: fadeup .6s 2s ease-out both; }
+  .view.enter { animation: fade .35s ease-out both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-x { display: none; }
+  .sp-logo { opacity: 1; }
+}
+@keyframes ballx { from { transform: translateX(-80vw); } to { transform: translateX(80vw); } }
+@keyframes bally {
+  0%   { transform: translateY(-34vh); animation-timing-function: cubic-bezier(.5,0,1,1); }
+  24%  { transform: translateY(0);     animation-timing-function: cubic-bezier(0,0,.5,1); }
+  42%  { transform: translateY(-17vh); animation-timing-function: cubic-bezier(.5,0,1,1); }
+  60%  { transform: translateY(0);     animation-timing-function: cubic-bezier(0,0,.5,1); }
+  73%  { transform: translateY(-7vh);  animation-timing-function: cubic-bezier(.5,0,1,1); }
+  86%  { transform: translateY(0);     animation-timing-function: cubic-bezier(0,0,.5,1); }
+  93%  { transform: translateY(-2vh);  animation-timing-function: cubic-bezier(.5,0,1,1); }
+  100% { transform: translateY(0); }
+}
+@keyframes roll { from { transform: rotate(-200deg); } to { transform: rotate(520deg); } }
+@keyframes logoin { from { opacity: 0; transform: translate(-50%, -50%) scale(.7); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@keyframes fadeup { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Layout */
+.wrap { max-width: 780px; margin: 0 auto; padding: calc(22px + env(safe-area-inset-top)) 18px 28px; }
+.topbar { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.topbar { justify-content: space-between; }
+.topbar img { height: 38px; width: auto; display: block; }
+.topbar .name { font-family: var(--display); font-style: italic; text-transform: uppercase; letter-spacing: .14em; font-size: 14px; color: var(--red); }
+.kicker { margin: 0; color: var(--red); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+h1.title { margin: 6px 0 10px; font-family: var(--display); font-style: italic; font-weight: 500; text-transform: uppercase; font-size: clamp(40px, 11vw, 64px); line-height: .92; }
+.lead { margin: 0; font-size: 16px; line-height: 1.5; color: #2c3640; }
+.lead b { color: var(--navy); }
+.note { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+section { margin-top: 30px; }
+h2 { margin: 0 0 4px; font-family: var(--display); font-style: italic; font-weight: 500; text-transform: uppercase; font-size: 26px; line-height: 1.05; }
+.sub { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+.card { background: var(--card); border-radius: 12px; box-shadow: 0 1px 2px rgba(13,24,33,.08); }
+
+/* Champion banner */
+.champ { background: var(--navy); color: #fff; border-radius: 14px; padding: 18px 20px; display: flex; align-items: center; gap: 16px; border-bottom: 5px solid var(--red); margin-top: 22px; }
+.champ .cup { font-size: 44px; line-height: 1; }
+.champ .lbl { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+.champ .who { font-family: var(--display); font-style: italic; text-transform: uppercase; font-size: 30px; line-height: 1; margin: 4px 0; }
+.champ .why { font-size: 13px; opacity: .85; }
+
+/* Category cards */
+.cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.cat { overflow: hidden; display: flex; flex-direction: column; }
+.cat-head { background: var(--navy); color: #fff; padding: 10px 14px; border-bottom: 4px solid var(--red); }
+.cat-head h3 { margin: 0; font-family: var(--display); font-style: italic; font-weight: 500; text-transform: uppercase; font-size: 22px; line-height: 1.1; }
+.cat-head p { margin: 0; font-size: 12px; opacity: .7; }
+.cat-body { padding: 14px; display: flex; flex-direction: column; gap: 9px; }
+.leader { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.leader .ic { font-size: 34px; line-height: 1; }
+.leader .nm { font-family: var(--display); font-style: italic; text-transform: uppercase; font-size: 22px; line-height: 1.05; }
+.leader .tag { font-size: 12px; color: var(--muted); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 2px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; }
+.row .l { display: flex; gap: 8px; min-width: 0; }
+.row .pos { color: var(--red); font-family: var(--display); font-style: italic; width: 1.3em; flex: 0 0 auto; }
+.medals { display: flex; gap: 7px; flex: 0 0 auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.medals b { font-weight: 600; margin-left: 1px; }
+.empty { font-size: 13px; color: var(--muted); font-style: italic; margin: 0; }
+
+/* Medal table */
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 15px; }
+th { background: var(--navy); color: #fff; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 10px 12px; white-space: nowrap; }
+th.c, td.c { text-align: center; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+td.pos { font-family: var(--display); font-style: italic; color: var(--red); font-size: 18px; width: 2.2em; }
+tr.first td { background: rgba(197,33,40,.06); font-weight: 600; }
+td.gold { color: var(--red); font-weight: 700; }
+
+/* Months */
+.months { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.month { padding: 14px; border-top: 3px solid var(--red); min-height: 96px; }
+.month h3 { margin: 0 0 8px; font-family: var(--display); font-style: italic; font-weight: 500; text-transform: uppercase; font-size: 20px; }
+.month.off { border-top-color: var(--line); }
+.mcat { margin-bottom: 8px; }
+.mcat:last-child { margin-bottom: 0; }
+.mcat .lab { font-size: 11px; color: var(--red); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+.mcat .ln { font-size: 13px; line-height: 1.5; }
+
+details.rules { margin-top: 30px; font-size: 13px; color: var(--muted); }
+details.rules summary { cursor: pointer; color: var(--navy); font-weight: 600; font-size: 15px; }
+details.rules ul { padding-left: 1.2em; line-height: 1.6; }
+.foot { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; align-items: baseline; gap: 10px; }
+.foot { align-items: center; }
+.foot img { height: 30px; width: auto; display: block; }
+.foot .t { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+
+/* Bottom tabs */
+nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(233,237,239,.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--line); padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 10px; }
+nav.tabs button { appearance: none; border: 0; background: transparent; color: var(--muted); font-family: var(--display); font-style: italic; font-weight: 500; font-size: 22px; padding: 8px 26px; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; align-items: center; line-height: 1; min-width: 110px; }
+nav.tabs button small { font-family: var(--sans); font-style: normal; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin-top: 4px; }
+nav.tabs button[aria-selected="true"] { background: var(--red); color: #fff; }
+nav.tabs button:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<div id="splash" aria-hidden="true">
+  <div class="sp-stage"><div class="sp-x"><div class="sp-y"><div class="sp-circle"><img src="img/q-blanca.png" alt=""></div></div></div></div>
+  <img class="sp-logo" src="img/logo-qkapital.png" alt="QKapital">
+  <div class="sp-text"><span class="a">QKapital</span><span class="b">Top Producers</span></div>
+</div>
+
+<main class="wrap">
+  <div class="topbar"><img src="img/logo-qkapital.png" alt="QKapital Mortgage Lender"><div class="name">Top Producers</div></div>
+  <div id="view" class="view"></div>
+  <details class="rules">
+    <summary>Cómo se arma el ranking</summary>
+    <ul>
+      <li>Cada puesto publicado es una medalla: 1° 🥇, 2° 🥈, 3° 🥉. El orden es como un medallero olímpico: primero los oros, después las platas y después los bronces.</li>
+      <li>Hay tres categorías: cierres (closings), monto más alto (highest loan amount) y expedientes ingresados (files submitted / loans originated). "More incomes" o "ingresos" se refiere a ingresos de files, así que cuenta como expedientes.</li>
+      <li>Si una lámina premia "Closings &amp; Highest Loan Amount", ese puesto da medalla en las dos categorías.</li>
+      <li>Si dos personas comparten un puesto, cada una se lleva la medalla. El Team Di Grassi cuenta como un solo equipo.</li>
+      <li>Cuando un mes premia a alguien sin categoría, la medalla suma en el medallero general pero no en las categorías.</li>
+      <li>Fuente: posts y reels publicados en Instagram por QKapital y por los Loan Officers.</li>
+    </ul>
+  </details>
+  <div class="foot"><img src="img/logo-qkapital.png" alt="QKapital"><span class="t">The art of lending</span></div>
+</main>
+
+<nav class="tabs" role="tablist" aria-label="Año">
+  <button role="tab" data-year="2026" aria-selected="true">2026<small>En curso</small></button>
+  <button role="tab" data-year="2025" aria-selected="false">2025<small>Temporada</small></button>
+</nav>
+
+<script>
+/* ========= DATOS =========
+   Cada puesto: [mes, categoría, puesto, nombre]
+   Categorías: C = Cierres, M = Monto más alto, E = Expedientes, G = Top Producer sin categoría
+*/
+const DATA = {
+  2026: {
+    estado: 'en curso',
+    estadosMes: { 5: 'Sin publicar', 12: 'En curso: se carga cuando salga el reconocimiento' },
+    puestos: [
+      [1,'C',1,'Yesid López'],[1,'M',1,'Yesid López'],[1,'E',1,'Yesid López'],
+      [2,'C',1,'Yesid López'],[2,'M',1,'Yesid López'],[2,'E',1,'Yesid López'],
+      [3,'E',1,'Jota Salazar'],[3,'E',2,'Yesid López'],[3,'E',3,'Team Di Grassi'],
+      [3,'C',1,'Yesid López'],[3,'C',2,'Andrés Rivera'],[3,'C',3,'Armando del Olmo'],[3,'M',1,'Yesid López'],
+      [4,'C',1,'Yesid López'],[4,'M',1,'Yesid López'],[4,'E',1,'Yesid López'],
+      [6,'C',1,'Team Di Grassi'],[6,'E',1,'Jota Salazar'],
+      [7,'C',1,'Alexandre Barretto'],[7,'M',1,'Alexandre Barretto'],[7,'C',2,'Yesid López'],[7,'C',3,'Cheiva Fainstein'],[7,'E',1,'Cheiva Fainstein'],
+      [8,'C',1,'Team Di Grassi'],[8,'M',1,'Team Di Grassi'],[8,'C',2,'Cheiva Fainstein'],[8,'M',2,'Cheiva Fainstein'],[8,'C',3,'Jota Salazar'],[8,'M',3,'Jota Salazar'],
+      [9,'C',1,'Andrés Rivera'],[9,'C',1,'Silvia Barreto'],[9,'C',2,'Cheiva Fainstein'],[9,'C',3,'Yesid López'],
+      [9,'E',1,'Jota Salazar'],[9,'E',2,'Armando del Olmo'],[9,'E',3,'Cheiva Fainstein'],
+      [10,'C',1,'Yesid López'],[10,'E',1,'Michelle Vainstok'],
+      [11,'C',1,'Jota Salazar'],[11,'M',1,'Jota Salazar']
+    ]
+  },
+  2025: {
+    estado: 'parcial',
+    campeon: { nombre: 'Armando del Olmo', motivo: 'Top Producer 2025 por cantidad de préstamos y millones en volumen' },
+    estadosMes: { 1: 'Falta cargar', 2: 'Falta cargar', 3: 'Falta cargar', 5: 'Falta cargar', 8: 'Falta cargar', 9: 'Falta cargar', 11: 'Falta cargar', 12: 'Falta cargar' },
+    puestos: [
+      [4,'C',1,'Armando del Olmo'],[4,'M',1,'Fernando Galíndez'],
+      [6,'G',1,'Team Di Grassi'],
+      [7,'C',1,'Armando del Olmo'],[7,'M',1,'Michelle Vainstok'],[7,'E',1,'Jota Salazar'],
+      [10,'E',1,'Team Di Grassi'],[10,'C',1,'Armando del Olmo'],[10,'M',1,'Armando del Olmo']
+    ]
+  }
+};
+
+const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const CATS = [
+  { k: 'C', t: 'Cierres', s: 'Closings', lab: 'Cierres' },
+  { k: 'M', t: 'Monto más alto', s: 'Highest loan amount', lab: 'Monto más alto' },
+  { k: 'E', t: 'Expedientes', s: 'Files submitted / loans originated', lab: 'Expedientes ingresados' }
+];
+const CAT_LAB = { C: 'Cierres', M: 'Monto más alto', E: 'Expedientes ingresados', G: 'Top Producer del mes' };
+const MEDALLA = { 1: '🥇', 2: '🥈', 3: '🥉' };
+
+/* ========= LÓGICA ========= */
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const mejor = (a, b) => b.o - a.o || b.p - a.p || b.b - a.b;
+
+function medallero(puestos) {
+  const m = new Map();
+  for (const [, , pos, nombre] of puestos) {
+    const x = m.get(nombre) || { nombre, o: 0, p: 0, b: 0 };
+    if (pos === 1) x.o++; else if (pos === 2) x.p++; else if (pos === 3) x.b++;
+    m.set(nombre, x);
+  }
+  const filas = [...m.values()].sort((a, b) => mejor(a, b) || a.nombre.localeCompare(b.nombre));
+  filas.forEach((x) => { x.pos = 1 + filas.filter((o) => mejor(x, o) > 0).length; x.t = x.o + x.p + x.b; });
+  return filas;
+}
+
+function medallas(x) {
+  const box = el('span', 'medals');
+  [['o', 1], ['p', 2], ['b', 3]].forEach(([k, n]) => {
+    if (!x[k]) return;
+    const s = el('span'); s.append(MEDALLA[n]); s.append(el('b', null, String(x[k]))); box.append(s);
+  });
+  return box;
+}
+
+function render(year) {
+  const d = DATA[year];
+  const view = document.getElementById('view');
+  view.replaceChildren();
+  view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
+
+  // Encabezado
+  view.append(el('p', 'kicker', 'QKapital Miami · Campeonato de Loan Officers'));
+  const h1 = el('h1', 'title'); h1.append('Top Producers '); h1.append(el('span', 'red', String(year))); view.append(h1);
+  const general = medallero(d.puestos);
+  const lead = el('p', 'lead');
+  if (general.length) {
+    lead.append(el('b', null, general[0].nombre));
+    lead.append(` ${year === 2026 ? 'lleva' : 'sumó'} ${general[0].o} primeros puestos en ${year}, más que nadie.`);
+  }
+  view.append(lead);
+  const faltan = Object.values(d.estadosMes || {}).filter((v) => v === 'Falta cargar').length;
+  if (faltan) view.append(el('p', 'note', `Datos parciales: faltan cargar ${faltan} meses.`));
+
+  // Campeón del año
+  if (d.campeon) {
+    const c = el('div', 'champ');
+    c.append(el('div', 'cup', '🏆'));
+    const t = el('div');
+    t.append(el('div', 'lbl', `Top Producer del año ${year}`), el('div', 'who', d.campeon.nombre), el('div', 'why', d.campeon.motivo));
+    c.append(t); view.append(c);
+  }
+
+  // Ranking por categoría
+  const s1 = el('section'); s1.id = 'categorias';
+  s1.append(el('h2', null, 'Ranking por categoría'));
+  s1.append(el('p', 'sub', 'Ordenado por primeros puestos; si hay empate, por segundos y después por terceros.'));
+  const grid = el('div', 'cats');
+  CATS.forEach((cat) => {
+    const card = el('article', 'card cat');
+    const head = el('div', 'cat-head'); head.append(el('h3', null, cat.t), el('p', null, cat.s)); card.append(head);
+    const body = el('div', 'cat-body');
+    const filas = medallero(d.puestos.filter((r) => r[1] === cat.k));
+    if (!filas.length) body.append(el('p', 'empty', 'Todavía sin datos.'));
+    else {
+      const lideres = filas.filter((f) => f.pos === 1);
+      const lead = el('div', 'leader'); lead.append(el('div', 'ic', '🏆'));
+      const t = el('div'); t.append(el('div', 'nm', lideres.map((f) => f.nombre).join(' y ')));
+      const tag = el('div', 'tag'); tag.append(lideres.length > 1 ? 'Empatados en el 1° lugar · ' : 'Líder · ', medallas(lideres[0]));
+      t.append(tag); lead.append(t); body.append(lead);
+      filas.filter((f) => f.pos !== 1).forEach((f) => {
+        const row = el('div', 'row'); const l = el('span', 'l');
+        l.append(el('span', 'pos', String(f.pos)), el('span', null, f.nombre));
+        row.append(l, medallas(f)); body.append(row);
+      });
+    }
+    card.append(body); grid.append(card);
+  });
+  s1.append(grid); view.append(s1);
+
+  // Medallero general
+  const s2 = el('section'); s2.id = 'medallero';
+  s2.append(el('h2', null, 'Medallero general'));
+  s2.append(el('p', 'sub', `Todas las medallas de ${year}, sumando las categorías.`));
+  const wrap = el('div', 'card tbl-wrap'); const tbl = el('table');
+  const thead = el('thead'); const hr = el('tr');
+  [['#', ''], ['Loan Officer', ''], ['🥇', 'c'], ['🥈', 'c'], ['🥉', 'c'], ['Total', 'c']].forEach(([t, c]) => hr.append(el('th', c, t)));
+  thead.append(hr); tbl.append(thead);
+  const tb = el('tbody');
+  general.forEach((f, i) => {
+    const tr = el('tr', i === 0 ? 'first' : null);
+    tr.append(el('td', 'pos', String(f.pos)), el('td', null, f.nombre),
+      el('td', 'c' + (f.o ? ' gold' : ''), f.o ? String(f.o) : '·'), el('td', 'c', f.p ? String(f.p) : '·'),
+      el('td', 'c', f.b ? String(f.b) : '·'), el('td', 'c', String(f.t)));
+    tb.append(tr);
+  });
+  tbl.append(tb); wrap.append(tbl); s2.append(wrap); view.append(s2);
+
+  // Mes a mes
+  const s3 = el('section'); s3.id = 'meses';
+  s3.append(el('h2', null, 'Mes a mes'));
+  s3.append(el('p', 'sub', 'Quién subió al podio en cada mes.'));
+  const months = el('div', 'months');
+  MESES.forEach((nombreMes, i) => {
+    const mes = i + 1;
+    const filas = d.puestos.filter((r) => r[0] === mes);
+    const box = el('article', 'card month' + (filas.length ? '' : ' off'));
+    box.append(el('h3', null, nombreMes));
+    if (!filas.length) box.append(el('p', 'empty', (d.estadosMes && d.estadosMes[mes]) || '—'));
+    ['C', 'M', 'E', 'G'].forEach((k) => {
+      const deCat = filas.filter((r) => r[1] === k);
+      if (!deCat.length) return;
+      const mc = el('div', 'mcat'); mc.append(el('div', 'lab', CAT_LAB[k]));
+      [1, 2, 3].forEach((p) => {
+        const nombres = deCat.filter((r) => r[2] === p).map((r) => r[3]);
+        if (nombres.length) mc.append(el('div', 'ln', `${MEDALLA[p]} ${nombres.join(' y ')}`));
+      });
+      box.append(mc);
+    });
+    months.append(box);
+  });
+  s3.append(months); view.append(s3);
+
+  document.querySelectorAll('nav.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.year === String(year))));
+}
+
+/* ========= NAVEGACIÓN ========= */
+function yearFromHash() { const y = Number(location.hash.replace('#', '')); return DATA[y] ? y : 2026; }
+document.querySelectorAll('nav.tabs button').forEach((b) => b.addEventListener('click', () => {
+  const y = Number(b.dataset.year);
+  if (location.hash !== '#' + y) history.replaceState(null, '', '#' + y);
+  render(y); window.scrollTo({ top: 0, behavior: 'smooth' });
+}));
+window.addEventListener('hashchange', () => render(yearFromHash()));
+render(yearFromHash());
+
+/* ========= PANTALLA DE ENTRADA ========= */
+(function () {
+  const sp = document.getElementById('splash');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hide = () => { sp.classList.add('out'); setTimeout(() => sp.remove(), 600); };
+  sp.addEventListener('click', hide);
+  setTimeout(hide, reduce ? 900 : 3700);
+})();
+</script>
+</body>
+</html>
