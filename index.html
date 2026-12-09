@@ -103,6 +103,17 @@ h2 { margin: 0 0 4px; font-family: var(--display); font-style: italic; font-weig
 .medals b { font-weight: 600; margin-left: 1px; }
 .empty { font-size: 13px; color: var(--muted); font-style: italic; margin: 0; }
 
+
+/* Avatars */
+.av { border-radius: 50%; object-fit: cover; flex: 0 0 auto; display: block; background: var(--red); }
+.av-ini { border-radius: 50%; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; background: var(--navy); color: #fff; font-family: var(--display); font-style: italic; }
+.leader .ph { position: relative; flex: 0 0 auto; }
+.leader .ph .badge { position: absolute; right: -4px; bottom: -4px; font-size: 20px; line-height: 1; }
+.leader .phs { display: flex; }
+.leader .phs > * + * { margin-left: -12px; }
+.row .l { align-items: center; }
+td.who { display: flex; align-items: center; gap: 10px; }
+
 /* Medal table */
 .tbl-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 15px; }
@@ -216,8 +227,27 @@ const CATS = [
 const CAT_LAB = { C: 'Cierres', M: 'Monto más alto', E: 'Expedientes ingresados', G: 'Top Producer del mes' };
 const MEDALLA = { 1: '🥇', 2: '🥈', 3: '🥉' };
 
+const FOTOS = {
+  'Yesid López': 'img/people/yesid-lopez.jpg',
+  'Jota Salazar': 'img/people/jota-salazar.jpg',
+  'Cheiva Fainstein': 'img/people/cheiva-fainstein.jpg',
+  'Team Di Grassi': 'img/people/team-di-grassi.jpg',
+  'Alexandre Barretto': 'img/people/alexandre-barretto.jpg',
+  'Andrés Rivera': 'img/people/andres-rivera.jpg',
+  'Silvia Barreto': 'img/people/silvia-barreto.jpg',
+  'Michelle Vainstok': 'img/people/michelle-vainstok.jpg',
+  'Armando del Olmo': 'img/people/armando-del-olmo.jpg'
+};
+function avatar(nombre, size) {
+  const src = FOTOS[nombre];
+  if (src) { const i = document.createElement('img'); i.className = 'av'; i.src = src; i.alt = nombre; i.width = size; i.height = size; i.loading = 'lazy'; i.style.width = i.style.height = size + 'px'; return i; }
+  const d = document.createElement('div'); d.className = 'av-ini'; d.style.width = d.style.height = size + 'px'; d.style.fontSize = Math.round(size * .42) + 'px';
+  d.textContent = nombre.replace(/^Team /, '').split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase(); d.setAttribute('aria-hidden', 'true'); return d;
+}
+
 /* ========= LÓGICA ========= */
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const unir = (arr) => arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' y ' + arr[arr.length - 1];
 const mejor = (a, b) => b.o - a.o || b.p - a.p || b.b - a.b;
 
 function medallero(puestos) {
@@ -263,7 +293,7 @@ function render(year) {
   // Campeón del año
   if (d.campeon) {
     const c = el('div', 'champ');
-    c.append(el('div', 'cup', '🏆'));
+    c.append(avatar(d.campeon.nombre, 64));
     const t = el('div');
     t.append(el('div', 'lbl', `Top Producer del año ${year}`), el('div', 'who', d.campeon.nombre), el('div', 'why', d.campeon.motivo));
     c.append(t); view.append(c);
@@ -282,13 +312,13 @@ function render(year) {
     if (!filas.length) body.append(el('p', 'empty', 'Todavía sin datos.'));
     else {
       const lideres = filas.filter((f) => f.pos === 1);
-      const lead = el('div', 'leader'); lead.append(el('div', 'ic', '🏆'));
-      const t = el('div'); t.append(el('div', 'nm', lideres.map((f) => f.nombre).join(' y ')));
+      const lead = el('div', 'leader'); const ph = el('div', 'ph'); const phs = el('div', 'phs'); lideres.forEach((f) => phs.append(avatar(f.nombre, 58))); ph.append(phs, el('span', 'badge', '🏆')); lead.append(ph);
+      const t = el('div'); t.append(el('div', 'nm', unir(lideres.map((f) => f.nombre))));
       const tag = el('div', 'tag'); tag.append(lideres.length > 1 ? 'Empatados en el 1° lugar · ' : 'Líder · ', medallas(lideres[0]));
       t.append(tag); lead.append(t); body.append(lead);
       filas.filter((f) => f.pos !== 1).forEach((f) => {
         const row = el('div', 'row'); const l = el('span', 'l');
-        l.append(el('span', 'pos', String(f.pos)), el('span', null, f.nombre));
+        l.append(el('span', 'pos', String(f.pos)), avatar(f.nombre, 28), el('span', null, f.nombre));
         row.append(l, medallas(f)); body.append(row);
       });
     }
@@ -307,7 +337,8 @@ function render(year) {
   const tb = el('tbody');
   general.forEach((f, i) => {
     const tr = el('tr', i === 0 ? 'first' : null);
-    tr.append(el('td', 'pos', String(f.pos)), el('td', null, f.nombre),
+    const who = el('td', 'who'); who.append(avatar(f.nombre, 32), el('span', null, f.nombre));
+    tr.append(el('td', 'pos', String(f.pos)), who,
       el('td', 'c' + (f.o ? ' gold' : ''), f.o ? String(f.o) : '·'), el('td', 'c', f.p ? String(f.p) : '·'),
       el('td', 'c', f.b ? String(f.b) : '·'), el('td', 'c', String(f.t)));
     tb.append(tr);
@@ -331,7 +362,7 @@ function render(year) {
       const mc = el('div', 'mcat'); mc.append(el('div', 'lab', CAT_LAB[k]));
       [1, 2, 3].forEach((p) => {
         const nombres = deCat.filter((r) => r[2] === p).map((r) => r[3]);
-        if (nombres.length) mc.append(el('div', 'ln', `${MEDALLA[p]} ${nombres.join(' y ')}`));
+        if (nombres.length) mc.append(el('div', 'ln', `${MEDALLA[p]} ${unir(nombres)}`));
       });
       box.append(mc);
     });
