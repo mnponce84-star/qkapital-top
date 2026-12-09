@@ -145,9 +145,21 @@ details.rules ul { padding-left: 1.2em; line-height: 1.6; }
 
 /* Bottom tabs */
 nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(233,237,239,.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--line); padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 10px; }
-nav.tabs button { appearance: none; border: 0; background: transparent; color: var(--muted); font-family: var(--display); font-style: italic; font-weight: 500; font-size: 22px; padding: 8px 26px; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; align-items: center; line-height: 1; min-width: 110px; }
+nav.tabs button { appearance: none; border: 0; background: transparent; color: var(--muted); font-family: var(--display); font-style: italic; font-weight: 500; font-size: 22px; padding: 8px 16px; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; align-items: center; line-height: 1; min-width: 96px; }
 nav.tabs button small { font-family: var(--sans); font-style: normal; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin-top: 4px; }
 nav.tabs button[aria-selected="true"] { background: var(--red); color: #fff; }
+/* Podio del Challenge */
+.chal { padding: 18px 16px 0; overflow: hidden; }
+.chal h3 { margin: 0; font-family: var(--display); font-style: italic; font-weight: 500; text-transform: uppercase; font-size: 22px; line-height: 1.05; }
+.chal .when { font-size: 12px; color: var(--muted); margin: 4px 0 14px; }
+.podium { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; gap: 8px; }
+.podium .pl { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.podium .pl .md { font-size: 22px; line-height: 1; margin-bottom: 6px; }
+.podium .pl .nm { font-size: 13px; font-weight: 600; line-height: 1.2; margin: 8px 0 10px; min-height: 2.4em; }
+.podium .step { width: 100%; background: var(--navy); color: #fff; border-radius: 10px 10px 0 0; font-family: var(--display); font-style: italic; font-size: 34px; display: flex; justify-content: center; padding-top: 8px; }
+.podium .p1 .step { height: 120px; background: var(--red); }
+.podium .p2 .step { height: 88px; }
+.podium .p3 .step { height: 64px; opacity: .85; }
 nav.tabs button:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 </style>
 </head>
@@ -170,6 +182,7 @@ nav.tabs button:focus-visible { outline: 2px solid var(--navy); outline-offset: 
       <li>Si una lámina premia "Closings &amp; Highest Loan Amount", ese puesto da medalla en las dos categorías.</li>
       <li>Si dos personas comparten un puesto, cada una se lleva la medalla. El Team Di Grassi cuenta como un solo equipo.</li>
       <li>Cuando un mes premia a alguien sin categoría, la medalla suma en el medallero general pero no en las categorías.</li>
+      <li>Los Challenges trimestrales también dan medallas (1°, 2° y 3°) y suman en el medallero general de su año.</li>
       <li>Fuente: posts y reels publicados en Instagram por QKapital y por los Loan Officers.</li>
     </ul>
   </details>
@@ -179,6 +192,7 @@ nav.tabs button:focus-visible { outline: 2px solid var(--navy); outline-offset: 
 <nav class="tabs" role="tablist" aria-label="Año">
   <button role="tab" data-year="2026" aria-selected="true">2026<small>En curso</small></button>
   <button role="tab" data-year="2025" aria-selected="false">2025<small>Temporada</small></button>
+  <button role="tab" data-year="2024" aria-selected="false">2024<small>Historial</small></button>
 </nav>
 
 <script>
@@ -220,6 +234,17 @@ const DATA = {
       [9,'C',1,'Armando del Olmo'],[9,'M',1,'Jota Salazar'],[9,'E',1,'Yesid López'],
       [10,'C',1,'Alexandre Barretto'],[10,'M',1,'Alexandre Barretto'],[10,'E',1,'Jota Salazar'],
       [11,'C',1,'Armando del Olmo'],[11,'M',1,'Armando del Olmo'],[11,'E',1,'Team Di Grassi']
+    ]
+  },
+  2024: {
+    nota: 'Registro histórico: guardamos el Top Producer de diciembre y el Challenge del último trimestre.',
+    meses: [12],
+    challenges: [
+      { titulo: 'Último trimestre del año', cuando: 'Octubre a diciembre 2024 · publicado el 16 de enero de 2025',
+        podio: [[1, 'Andrés Rivera'], [2, 'Armando del Olmo'], [3, 'Yesid López']] }
+    ],
+    puestos: [
+      [12,'G',1,'Andrés Rivera']
     ]
   }
 };
@@ -287,13 +312,15 @@ function render(year) {
   // Encabezado
   view.append(el('p', 'kicker', 'QKapital Miami · Campeonato de Loan Officers'));
   const h1 = el('h1', 'title'); h1.append('Top Producers '); h1.append(el('span', 'red', String(year))); view.append(h1);
-  const general = medallero(d.puestos);
+  const extras = (d.challenges || []).flatMap((c) => c.podio.map(([pos, n]) => [0, 'Q', pos, n]));
+  const general = medallero(d.puestos.concat(extras));
   const lead = el('p', 'lead');
   if (general.length) {
     lead.append(el('b', null, general[0].nombre));
     lead.append(` ${year === 2026 ? 'lleva' : 'sumó'} ${general[0].o} primeros puestos en ${year}, más que nadie.`);
   }
   view.append(lead);
+  if (d.nota) view.append(el('p', 'note', d.nota));
   const faltan = Object.values(d.estadosMes || {}).filter((v) => v === 'Falta cargar').length;
   if (faltan) view.append(el('p', 'note', `Datos parciales: faltan cargar ${faltan} meses.`));
 
@@ -306,7 +333,29 @@ function render(year) {
     c.append(t); view.append(c);
   }
 
+  // Challenges
+  (d.challenges || []).forEach((ch) => {
+    const sc = el('section'); sc.id = 'challenge';
+    sc.append(el('h2', null, 'Challenge trimestral'));
+    const card = el('article', 'card chal');
+    card.append(el('h3', null, ch.titulo), el('p', 'when', ch.cuando));
+    const pod = el('div', 'podium');
+    [2, 1, 3].forEach((pos) => {
+      const nombres = ch.podio.filter(([p]) => p === pos).map(([, n]) => n);
+      const pl = el('div', 'pl p' + pos);
+      if (nombres.length) {
+        pl.append(el('div', 'md', MEDALLA[pos]));
+        const fs = el('div', 'phs'); nombres.forEach((n) => fs.append(avatar(n, pos === 1 ? 64 : 52))); pl.append(fs);
+        pl.append(el('div', 'nm', unir(nombres)));
+      }
+      pl.append(el('div', 'step', String(pos)));
+      pod.append(pl);
+    });
+    card.append(pod); sc.append(card); view.append(sc);
+  });
+
   // Ranking por categoría
+  const hayCats = d.puestos.some((r) => 'CME'.includes(r[1]));
   const s1 = el('section'); s1.id = 'categorias';
   s1.append(el('h2', null, 'Ranking por categoría'));
   s1.append(el('p', 'sub', 'Ordenado por primeros puestos; si hay empate, por segundos y después por terceros.'));
@@ -331,12 +380,12 @@ function render(year) {
     }
     card.append(body); grid.append(card);
   });
-  s1.append(grid); view.append(s1);
+  s1.append(grid); if (hayCats) view.append(s1);
 
   // Medallero general
   const s2 = el('section'); s2.id = 'medallero';
   s2.append(el('h2', null, 'Medallero general'));
-  s2.append(el('p', 'sub', `Todas las medallas de ${year}, sumando las categorías.`));
+  s2.append(el('p', 'sub', `Todas las medallas de ${year}, sumando las categorías${extras.length ? ' y el Challenge' : ''}.`));
   const wrap = el('div', 'card tbl-wrap'); const tbl = el('table');
   const thead = el('thead'); const hr = el('tr');
   [['#', ''], ['Loan Officer', ''], ['🥇', 'c'], ['🥈', 'c'], ['🥉', 'c'], ['Total', 'c']].forEach(([t, c]) => hr.append(el('th', c, t)));
@@ -359,6 +408,7 @@ function render(year) {
   const months = el('div', 'months');
   MESES.forEach((nombreMes, i) => {
     const mes = i + 1;
+    if (d.meses && !d.meses.includes(mes)) return;
     const filas = d.puestos.filter((r) => r[0] === mes);
     const box = el('article', 'card month' + (filas.length ? '' : ' off'));
     box.append(el('h3', null, nombreMes));
