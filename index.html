@@ -596,7 +596,6 @@ function renderCampeones() {
     const phs = el('div', 'phs'); nombres.forEach((n) => phs.append(avatar(n, 84)));
     t.append(el('div', 'ch-year', String(y)), el('div', 'ch-lbl', 'Top Producer del año'), el('div', 'ch-name', unir(nombres)), el('div', 'ch-why', why), el('span', 'ch-tag' + (ok ? ' ok' : ''), tag));
     top.append(phs, t); card.append(top);
-    if (y === 2025) { const im = document.createElement('img'); im.className = 'ch-img'; im.src = 'img/posts/2025-campeon.jpg'; im.alt = 'Top Producer 2025: Armando del Olmo'; im.loading = 'lazy'; card.append(im); }
     box.append(card);
   });
   view.append(box);
