@@ -208,12 +208,18 @@ const DATA = {
   2025: {
     estado: 'parcial',
     campeon: { nombre: 'Armando del Olmo', motivo: 'Top Producer 2025 por cantidad de préstamos y millones en volumen' },
-    estadosMes: { 1: 'Falta cargar', 2: 'Falta cargar', 3: 'Falta cargar', 5: 'Falta cargar', 8: 'Falta cargar', 9: 'Falta cargar', 11: 'Falta cargar', 12: 'Falta cargar' },
+    estadosMes: { 1: 'Falta cargar', 12: 'Falta cargar' },
     puestos: [
+      [2,'G',1,'Armando del Olmo'],[2,'G',1,'Michelle Vainstok'],
+      [3,'G',1,'Armando del Olmo'],
       [4,'C',1,'Armando del Olmo'],[4,'M',1,'Fernando Galíndez'],
+      [5,'C',1,'Armando del Olmo'],[5,'M',1,'Michelle Vainstok'],
       [6,'G',1,'Team Di Grassi'],
       [7,'C',1,'Armando del Olmo'],[7,'M',1,'Michelle Vainstok'],[7,'E',1,'Jota Salazar'],
-      [10,'E',1,'Team Di Grassi'],[10,'C',1,'Armando del Olmo'],[10,'M',1,'Armando del Olmo']
+      [8,'C',1,'Armando del Olmo'],[8,'M',1,'Yesid López'],[8,'E',1,'Yesid López'],
+      [9,'C',1,'Armando del Olmo'],[9,'M',1,'Jota Salazar'],[9,'E',1,'Yesid López'],
+      [10,'C',1,'Alexandre Barretto'],[10,'M',1,'Alexandre Barretto'],[10,'E',1,'Jota Salazar'],
+      [11,'C',1,'Armando del Olmo'],[11,'M',1,'Armando del Olmo'],[11,'E',1,'Team Di Grassi']
     ]
   }
 };
@@ -236,7 +242,8 @@ const FOTOS = {
   'Andrés Rivera': 'img/people/andres-rivera.jpg',
   'Silvia Barreto': 'img/people/silvia-barreto.jpg',
   'Michelle Vainstok': 'img/people/michelle-vainstok.jpg',
-  'Armando del Olmo': 'img/people/armando-del-olmo.jpg'
+  'Armando del Olmo': 'img/people/armando-del-olmo.jpg',
+  'Fernando Galíndez': 'img/people/fernando-galindez.jpg'
 };
 function avatar(nombre, size) {
   const src = FOTOS[nombre];
