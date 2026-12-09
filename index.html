@@ -161,6 +161,17 @@ nav.tabs button[aria-selected="true"] { background: var(--navy); color: #fff; bo
 .podium .p2 .step { height: 88px; }
 .podium .p3 .step { height: 64px; opacity: .85; }
 #view { padding-top: 16px; }
+/* Idioma */
+.tb-right { display: flex; align-items: center; gap: 10px; }
+.lang { position: relative; }
+.lang-btn { display: flex; align-items: center; gap: 5px; border: 1px solid var(--line); background: #fff; color: var(--navy); border-radius: 999px; padding: 6px 10px 6px 8px; font: 700 13px var(--sans); cursor: pointer; }
+.lang-btn:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 40; background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(13,24,33,.18); padding: 6px; min-width: 160px; }
+.lang-menu button { display: flex; justify-content: space-between; align-items: center; width: 100%; border: 0; background: transparent; padding: 10px 12px; border-radius: 8px; font: 600 15px var(--sans); color: var(--navy); cursor: pointer; text-align: left; }
+.lang-menu button:hover, .lang-menu button:focus-visible { background: #eef1f3; outline: none; }
+.lang-menu .ck { color: var(--red); visibility: hidden; }
+.lang-menu button[aria-checked="true"] .ck { visibility: visible; }
+.upd { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 50; border: 0; background: var(--navy); color: #fff; font: 600 14px var(--sans); padding: 12px 18px; border-radius: 999px; box-shadow: 0 8px 24px rgba(13,24,33,.3); cursor: pointer; white-space: nowrap; }
 /* Sub-pestañas de años anteriores */
 .subnav { display: flex; gap: 8px; margin: 0 0 14px; }
 .subnav button { appearance: none; border: 1px solid var(--line); background: #fff; color: var(--navy); font-family: var(--display); font-style: italic; font-weight: 500; font-size: 20px; padding: 6px 18px; border-radius: 999px; cursor: pointer; }
@@ -218,7 +229,12 @@ nav.tabs button:focus-visible { outline: 2px solid var(--red); outline-offset: -
 </div>
 
 <main class="wrap">
-  <div class="topbar"><img src="img/logo-qkapital.png" alt="QKapital Mortgage Lender"><div class="name">Top Producers</div></div>
+  <div class="topbar"><img src="img/logo-qkapital.png" alt="QKapital Mortgage Lender">
+    <div class="tb-right"><div class="name">Top Producers</div>
+      <div class="lang"><button id="lang-btn" class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="code">ES</span></button>
+      <div id="lang-menu" class="lang-menu" role="menu" hidden></div></div>
+    </div>
+  </div>
   <nav class="tabs" role="tablist" aria-label="Secciones">
     <button role="tab" data-year="2026" aria-selected="true">2026</button>
     <button role="tab" data-year="campeones" aria-selected="false">Top del año</button>
@@ -227,22 +243,137 @@ nav.tabs button:focus-visible { outline: 2px solid var(--red); outline-offset: -
   </nav>
   <div id="view" class="view"></div>
   <details class="rules">
-    <summary>Cómo se arma el ranking</summary>
-    <ul>
-      <li>Cada puesto publicado es una medalla: 1° 🥇, 2° 🥈, 3° 🥉. El orden es como un medallero olímpico: primero los oros, después las platas y después los bronces.</li>
-      <li>Hay tres categorías: cierres (closings), monto más alto (highest loan amount) y expedientes ingresados (files submitted / loans originated). "More incomes" o "ingresos" se refiere a ingresos de files, así que cuenta como expedientes.</li>
-      <li>Si una lámina premia "Closings &amp; Highest Loan Amount", ese puesto da medalla en las dos categorías.</li>
-      <li>Si dos personas comparten un puesto, cada una se lleva la medalla. El Team Di Grassi cuenta como un solo equipo.</li>
-      <li>Cuando un mes premia a alguien sin categoría, la medalla suma en el medallero general pero no en las categorías.</li>
-      <li>Los Challenges trimestrales también dan medallas (1°, 2° y 3°) y suman en el medallero general de su año.</li>
-      <li>Fuente: posts y reels publicados en Instagram por QKapital y por los Loan Officers.</li>
-    </ul>
+    <summary></summary>
+    <ul></ul>
   </details>
   <div class="foot"><img src="img/logo-qkapital.png" alt="QKapital"><span class="t">The art of lending</span></div>
 </main>
 
 
 <script>
+/* ========= IDIOMA ========= */
+const LANGS = [['es', 'Español'], ['en', 'English'], ['pt', 'Português']];
+let LANG = 'es';
+try { const g = localStorage.getItem('qk-lang'); if (LANGS.some(([k]) => k === g)) LANG = g; } catch (e) {}
+const L = (es, en, pt) => ({ es, en, pt });
+const tx = (v) => (v && typeof v === 'object' && !Array.isArray(v)) ? (v[LANG] || v.es) : v;
+
+const T = {
+  es: {
+    tabs: { '2026': '2026', campeones: 'Top del año', posts: 'Posts', anteriores: 'Anteriores' },
+    tabsAria: 'Secciones', idioma: 'Idioma', anterioresAria: 'Años anteriores',
+    kicker: 'QKapital Miami · Campeonato de Loan Officers', kicker2: 'QKapital Miami · Top Producers',
+    lead: (n, y, cur) => ` ${cur ? 'lleva' : 'sumó'} ${n} primeros puestos en ${y}, más que nadie.`,
+    parcial: (n) => n === 1 ? 'Datos parciales: falta cargar 1 mes.' : `Datos parciales: faltan cargar ${n} meses.`,
+    champLbl: (y) => `Top Producer del año ${y}`,
+    chalH2: 'Challenge trimestral',
+    catsH2: 'Ranking por categoría', catsSub: 'Ordenado por primeros puestos; si hay empate, por segundos y después por terceros.',
+    cats: { C: ['Cierres', 'Closings'], M: ['Monto más alto', 'Highest loan amount'], E: ['Expedientes', 'Files submitted / loans originated'] },
+    catLab: { C: 'Cierres', M: 'Monto más alto', E: 'Expedientes ingresados', G: 'Top Producer del mes', G2024: 'Loan Officer del mes' },
+    vacio: 'Todavía sin datos.', lider: 'Líder · ', empate: 'Empatados en el 1° lugar · ',
+    medH2: 'Medallero general', medSub: (y, ch) => `Todas las medallas de ${y}, sumando las categorías${ch ? ' y el Challenge' : ''}.`,
+    mesH2: 'Mes a mes', mesSub: 'Quién subió al podio en cada mes.',
+    meses: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+    estados: { sinPublicar: 'Sin publicar', enCurso: 'En curso: se carga cuando salga el reconocimiento', faltaCargar: 'Falta cargar', sinRegistro: 'Sin registro' },
+    y: ' y ',
+    fecha: (d, m, y) => `${d} de ${T.es.meses[m - 1].toLowerCase()} de ${y}`,
+    postsLead: 'Los reconocimientos que salieron este año, con el diseño y un mensaje para el equipo.',
+    prox: 'Próximamente', publicados: 'Publicados', publicado: (f) => `Publicado el ${f}`, tentativa: (f) => `Fecha tentativa: ${f}`,
+    fmt: { post: 'Post', posts2: '2 posts', carrusel: 'Carrusel', reel: 'Reel', reels: 'Reels' }, imagen: 'imagen',
+    topAnio: (y) => `Top Producer del año ${y}`,
+    campH1: ['Campeones ', 'del año'], campLead: 'El Top Producer de cada año.', campLbl: 'Top Producer del año',
+    tagOk: 'Reconocimiento oficial', tagCurso: 'En curso', tagMed: 'Según el medallero',
+    whyCurso: (o) => `Va primero con ${o} primeros puestos. Se define con el reconocimiento anual en enero.`,
+    whyMed: (o) => `Más primeros puestos del año (${o}), contando el Challenge del último trimestre. Ese año no hubo premio anual publicado.`,
+    rulesT: 'Cómo se arma el ranking',
+    rules: [
+      'Cada puesto publicado es una medalla: 1° 🥇, 2° 🥈, 3° 🥉. El orden es como un medallero olímpico: primero los oros, después las platas y después los bronces.',
+      'Hay tres categorías: cierres (closings), monto más alto (highest loan amount) y expedientes ingresados (files submitted / loans originated). "More incomes" o "ingresos" se refiere a ingresos de files, así que cuenta como expedientes.',
+      'Si una lámina premia "Closings & Highest Loan Amount", ese puesto da medalla en las dos categorías.',
+      'Si dos personas comparten un puesto, cada una se lleva la medalla. El Team Di Grassi cuenta como un solo equipo.',
+      'Cuando un mes premia a alguien sin categoría, la medalla suma en el medallero general pero no en las categorías.',
+      'Los Challenges trimestrales también dan medallas (1°, 2° y 3°) y suman en el medallero general de su año.',
+      'Fuente: posts y reels publicados en Instagram por QKapital y por los Loan Officers, y la parrilla de QKapital Miami en ClickUp.'
+    ]
+  },
+  en: {
+    tabs: { '2026': '2026', campeones: 'Top of the year', posts: 'Posts', anteriores: 'Past years' },
+    tabsAria: 'Sections', idioma: 'Language', anterioresAria: 'Past years',
+    kicker: 'QKapital Miami · Loan Officer Championship', kicker2: 'QKapital Miami · Top Producers',
+    lead: (n, y, cur) => cur ? ` leads ${y} with ${n} first places, more than anyone.` : ` earned ${n} first places in ${y}, more than anyone.`,
+    parcial: (n) => n === 1 ? 'Partial data: 1 month still missing.' : `Partial data: ${n} months still missing.`,
+    champLbl: (y) => `Top Producer of the year ${y}`,
+    chalH2: 'Quarterly Challenge',
+    catsH2: 'Ranking by category', catsSub: 'Sorted by first places; ties are broken by second places, then third places.',
+    cats: { C: ['Closings', 'Most closings'], M: ['Loan amount', 'Highest loan amount'], E: ['Files', 'Files submitted / loans originated'] },
+    catLab: { C: 'Closings', M: 'Highest loan amount', E: 'Files submitted', G: 'Top Producer of the month', G2024: 'Loan Officer of the month' },
+    vacio: 'No data yet.', lider: 'Leader · ', empate: 'Tied for 1st · ',
+    medH2: 'Overall medal table', medSub: (y, ch) => `Every ${y} medal, across all categories${ch ? ' plus the Challenge' : ''}.`,
+    mesH2: 'Month by month', mesSub: 'Who made the podium each month.',
+    meses: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    estados: { sinPublicar: 'Not published', enCurso: 'In progress: added once the recognition is out', faltaCargar: 'Not added yet', sinRegistro: 'No record' },
+    y: ' and ',
+    fecha: (d, m, y) => `${T.en.meses[m - 1]} ${d}, ${y}`,
+    postsLead: 'This year’s recognitions, with the design and a message for the team.',
+    prox: 'Coming up', publicados: 'Published', publicado: (f) => `Published ${f}`, tentativa: (f) => `Tentative date: ${f}`,
+    fmt: { post: 'Post', posts2: '2 posts', carrusel: 'Carousel', reel: 'Reel', reels: 'Reels' }, imagen: 'image',
+    topAnio: (y) => `Top Producer of the year ${y}`,
+    campH1: ['Champions ', 'of the year'], campLead: 'Each year’s Top Producer.', campLbl: 'Top Producer of the year',
+    tagOk: 'Official recognition', tagCurso: 'In progress', tagMed: 'Based on the medal table',
+    whyCurso: (o) => `Leading with ${o} first places. Decided with the annual recognition in January.`,
+    whyMed: (o) => `Most first places of the year (${o}), including the last-quarter Challenge. No annual award was published that year.`,
+    rulesT: 'How the ranking works',
+    rules: [
+      'Each published place is a medal: 1st 🥇, 2nd 🥈, 3rd 🥉. It works like an Olympic medal table: golds first, then silvers, then bronzes.',
+      'There are three categories: closings, highest loan amount and files submitted (loans originated). "More incomes" refers to incoming files, so it counts as files.',
+      'If a graphic awards "Closings & Highest Loan Amount", that place earns a medal in both categories.',
+      'If two people share a place, each one gets the medal. Team Di Grassi counts as a single team.',
+      'When a month recognizes someone without a category, the medal counts in the overall table but not in the categories.',
+      'Quarterly Challenges also award medals (1st, 2nd and 3rd) and count in that year’s overall table.',
+      'Source: posts and reels published on Instagram by QKapital and its Loan Officers, plus the QKapital Miami content calendar in ClickUp.'
+    ]
+  },
+  pt: {
+    tabs: { '2026': '2026', campeones: 'Top do ano', posts: 'Posts', anteriores: 'Anteriores' },
+    tabsAria: 'Seções', idioma: 'Idioma', anterioresAria: 'Anos anteriores',
+    kicker: 'QKapital Miami · Campeonato de Loan Officers', kicker2: 'QKapital Miami · Top Producers',
+    lead: (n, y, cur) => ` ${cur ? 'lidera' : 'somou'} ${n} primeiros lugares em ${y}, mais do que ninguém.`,
+    parcial: (n) => n === 1 ? 'Dados parciais: falta carregar 1 mês.' : `Dados parciais: faltam carregar ${n} meses.`,
+    champLbl: (y) => `Top Producer do ano ${y}`,
+    chalH2: 'Challenge trimestral',
+    catsH2: 'Ranking por categoria', catsSub: 'Ordenado por primeiros lugares; em caso de empate, pelos segundos e depois pelos terceiros.',
+    cats: { C: ['Fechamentos', 'Closings'], M: ['Maior valor', 'Highest loan amount'], E: ['Processos', 'Files submitted / loans originated'] },
+    catLab: { C: 'Fechamentos', M: 'Maior valor de empréstimo', E: 'Processos enviados', G: 'Top Producer do mês', G2024: 'Loan Officer do mês' },
+    vacio: 'Ainda sem dados.', lider: 'Líder · ', empate: 'Empatados em 1º lugar · ',
+    medH2: 'Quadro geral de medalhas', medSub: (y, ch) => `Todas as medalhas de ${y}, somando as categorias${ch ? ' e o Challenge' : ''}.`,
+    mesH2: 'Mês a mês', mesSub: 'Quem subiu ao pódio em cada mês.',
+    meses: ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'],
+    estados: { sinPublicar: 'Não publicado', enCurso: 'Em andamento: entra quando sair o reconhecimento', faltaCargar: 'Falta carregar', sinRegistro: 'Sem registro' },
+    y: ' e ',
+    fecha: (d, m, y) => `${d} de ${T.pt.meses[m - 1].toLowerCase()} de ${y}`,
+    postsLead: 'Os reconhecimentos deste ano, com o design e uma mensagem para a equipe.',
+    prox: 'Em breve', publicados: 'Publicados', publicado: (f) => `Publicado em ${f}`, tentativa: (f) => `Data prevista: ${f}`,
+    fmt: { post: 'Post', posts2: '2 posts', carrusel: 'Carrossel', reel: 'Reel', reels: 'Reels' }, imagen: 'imagem',
+    topAnio: (y) => `Top Producer do ano ${y}`,
+    campH1: ['Campeões ', 'do ano'], campLead: 'O Top Producer de cada ano.', campLbl: 'Top Producer do ano',
+    tagOk: 'Reconhecimento oficial', tagCurso: 'Em andamento', tagMed: 'Segundo o quadro de medalhas',
+    whyCurso: (o) => `Lidera com ${o} primeiros lugares. Será definido com o reconhecimento anual em janeiro.`,
+    whyMed: (o) => `Mais primeiros lugares do ano (${o}), contando o Challenge do último trimestre. Naquele ano não houve prêmio anual publicado.`,
+    rulesT: 'Como o ranking é montado',
+    rules: [
+      'Cada lugar publicado é uma medalha: 1º 🥇, 2º 🥈, 3º 🥉. Funciona como um quadro de medalhas olímpico: primeiro os ouros, depois as pratas e depois os bronzes.',
+      'Há três categorias: fechamentos (closings), maior valor de empréstimo (highest loan amount) e processos enviados (files submitted / loans originated). "More incomes" se refere à entrada de processos, então conta como processos.',
+      'Se uma arte premia "Closings & Highest Loan Amount", esse lugar dá medalha nas duas categorias.',
+      'Se duas pessoas dividem um lugar, cada uma leva a medalha. O Team Di Grassi conta como uma única equipe.',
+      'Quando um mês premia alguém sem categoria, a medalha conta no quadro geral, mas não nas categorias.',
+      'Os Challenges trimestrais também dão medalhas (1º, 2º e 3º) e contam no quadro geral do ano.',
+      'Fonte: posts e reels publicados no Instagram pela QKapital e pelos Loan Officers, e o calendário de conteúdo da QKapital Miami no ClickUp.'
+    ]
+  }
+};
+const t = () => T[LANG];
+const fechaLarga = (iso) => { const [y, m, d] = iso.split('-').map(Number); return t().fecha(d, m, y); };
+
 /* ========= DATOS =========
    Cada puesto: [mes, categoría, puesto, nombre]
    Categorías: C = Cierres, M = Monto más alto, E = Expedientes, G = Top Producer sin categoría
@@ -250,7 +381,7 @@ nav.tabs button:focus-visible { outline: 2px solid var(--red); outline-offset: -
 const DATA = {
   2026: {
     estado: 'en curso',
-    estadosMes: { 5: 'Sin publicar', 12: 'En curso: se carga cuando salga el reconocimiento' },
+    estadosMes: { 5: 'sinPublicar', 12: 'enCurso' },
     puestos: [
       [1,'C',1,'Yesid López'],[1,'M',1,'Yesid López'],[1,'E',1,'Yesid López'],
       [2,'C',1,'Yesid López'],[2,'M',1,'Yesid López'],[2,'E',1,'Yesid López'],
@@ -268,8 +399,8 @@ const DATA = {
   },
   2025: {
     estado: 'parcial',
-    campeon: { nombre: 'Armando del Olmo', motivo: 'Top Producer 2025 por cantidad de préstamos y millones en volumen' },
-    estadosMes: { 1: 'Sin publicar', 12: 'Falta cargar' },
+    campeon: { nombre: 'Armando del Olmo', motivo: L('Top Producer 2025 por cantidad de préstamos y millones en volumen', 'Top Producer 2025 by number of loans and millions in volume', 'Top Producer 2025 por quantidade de empréstimos e milhões em volume') },
+    estadosMes: { 1: 'sinPublicar', 12: 'faltaCargar' },
     puestos: [
       [2,'G',1,'Armando del Olmo'],[2,'G',1,'Michelle Vainstok'],
       [3,'G',1,'Armando del Olmo'],
@@ -284,10 +415,10 @@ const DATA = {
     ]
   },
   2024: {
-    nota: 'En 2024 se premiaba al Loan Officer del mes, sin categorías. Fuente: parrilla de QKapital Miami en ClickUp.',
-    estadosMes: { 1: 'Sin registro' },
+    nota: L('En 2024 se premiaba al Loan Officer del mes, sin categorías. Fuente: parrilla de QKapital Miami en ClickUp.', 'In 2024 the award was Loan Officer of the month, with no categories. Source: QKapital Miami content calendar in ClickUp.', 'Em 2024 era premiado o Loan Officer do mês, sem categorias. Fonte: calendário de conteúdo da QKapital Miami no ClickUp.'),
+    estadosMes: { 1: 'sinRegistro' },
     challenges: [
-      { titulo: 'Último trimestre del año', cuando: 'Octubre a diciembre 2024 · publicado el 16 de enero de 2025',
+      { titulo: L('Último trimestre del año', 'Last quarter of the year', 'Último trimestre do ano'), cuando: L('Octubre a diciembre 2024 · publicado el 16 de enero de 2025', 'October to December 2024 · published January 16, 2025', 'Outubro a dezembro de 2024 · publicado em 16 de janeiro de 2025'),
         podio: [[1, 'Andrés Rivera'], [2, 'Armando del Olmo'], [3, 'Yesid López']] }
     ],
     puestos: [
@@ -298,14 +429,6 @@ const DATA = {
   }
 };
 
-const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-const CATS = [
-  { k: 'C', t: 'Cierres', s: 'Closings', lab: 'Cierres' },
-  { k: 'M', t: 'Monto más alto', s: 'Highest loan amount', lab: 'Monto más alto' },
-  { k: 'E', t: 'Expedientes', s: 'Files submitted / loans originated', lab: 'Expedientes ingresados' }
-];
-const CAT_LAB = { C: 'Cierres', M: 'Monto más alto', E: 'Expedientes ingresados', G: 'Top Producer del mes' };
-const CAT_LAB_ANIO = { 2024: { G: 'Loan Officer del mes' } };
 const MEDALLA = { 1: '🥇', 2: '🥈', 3: '🥉' };
 
 const FOTOS = {
@@ -329,7 +452,7 @@ function avatar(nombre, size) {
 
 /* ========= LÓGICA ========= */
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const unir = (arr) => arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' y ' + arr[arr.length - 1];
+const unir = (arr) => arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + t().y + arr[arr.length - 1];
 const mejor = (a, b) => b.o - a.o || b.p - a.p || b.b - a.b;
 
 function medallero(puestos) {
@@ -343,6 +466,7 @@ function medallero(puestos) {
   filas.forEach((x) => { x.pos = 1 + filas.filter((o) => mejor(x, o) > 0).length; x.t = x.o + x.p + x.b; });
   return filas;
 }
+const extrasDe = (d) => (d.challenges || []).flatMap((c) => c.podio.map(([pos, n]) => [0, 'Q', pos, n]));
 
 function medallas(x) {
   const box = el('span', 'medals');
@@ -352,43 +476,41 @@ function medallas(x) {
   });
   return box;
 }
-
-function render(year) {
-  const d = DATA[year];
+function limpiarVista() {
   const view = document.getElementById('view');
   view.replaceChildren();
   view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
+  return view;
+}
 
-  // Encabezado
-  view.append(el('p', 'kicker', 'QKapital Miami · Campeonato de Loan Officers'));
+function render(year) {
+  const d = DATA[year];
+  const view = limpiarVista();
+
+  view.append(el('p', 'kicker', t().kicker));
   const h1 = el('h1', 'title'); h1.append('Top Producers '); h1.append(el('span', 'red', String(year))); view.append(h1);
-  const extras = (d.challenges || []).flatMap((c) => c.podio.map(([pos, n]) => [0, 'Q', pos, n]));
+  const extras = extrasDe(d);
   const general = medallero(d.puestos.concat(extras));
   const lead = el('p', 'lead');
-  if (general.length) {
-    lead.append(el('b', null, general[0].nombre));
-    lead.append(` ${year === 2026 ? 'lleva' : 'sumó'} ${general[0].o} primeros puestos en ${year}, más que nadie.`);
-  }
+  if (general.length) { lead.append(el('b', null, general[0].nombre)); lead.append(t().lead(general[0].o, year, year === 2026)); }
   view.append(lead);
-  if (d.nota) view.append(el('p', 'note', d.nota));
-  const faltan = Object.values(d.estadosMes || {}).filter((v) => v === 'Falta cargar').length;
-  if (faltan) view.append(el('p', 'note', faltan === 1 ? 'Datos parciales: falta cargar 1 mes.' : `Datos parciales: faltan cargar ${faltan} meses.`));
+  if (d.nota) view.append(el('p', 'note', tx(d.nota)));
+  const faltan = Object.values(d.estadosMes || {}).filter((v) => v === 'faltaCargar').length;
+  if (faltan) view.append(el('p', 'note', t().parcial(faltan)));
 
-  // Campeón del año
   if (d.campeon) {
     const c = el('div', 'champ');
     c.append(avatar(d.campeon.nombre, 64));
-    const t = el('div');
-    t.append(el('div', 'lbl', `Top Producer del año ${year}`), el('div', 'who', d.campeon.nombre), el('div', 'why', d.campeon.motivo));
-    c.append(t); view.append(c);
+    const tt = el('div');
+    tt.append(el('div', 'lbl', t().champLbl(year)), el('div', 'who', d.campeon.nombre), el('div', 'why', tx(d.campeon.motivo)));
+    c.append(tt); view.append(c);
   }
 
-  // Challenges
   (d.challenges || []).forEach((ch) => {
     const sc = el('section'); sc.id = 'challenge';
-    sc.append(el('h2', null, 'Challenge trimestral'));
+    sc.append(el('h2', null, t().chalH2));
     const card = el('article', 'card chal');
-    card.append(el('h3', null, ch.titulo), el('p', 'when', ch.cuando));
+    card.append(el('h3', null, tx(ch.titulo)), el('p', 'when', tx(ch.cuando)));
     const pod = el('div', 'podium');
     [2, 1, 3].forEach((pos) => {
       const nombres = ch.podio.filter(([p]) => p === pos).map(([, n]) => n);
@@ -404,41 +526,41 @@ function render(year) {
     card.append(pod); sc.append(card); view.append(sc);
   });
 
-  // Ranking por categoría
-  const hayCats = d.puestos.some((r) => 'CME'.includes(r[1]));
-  const s1 = el('section'); s1.id = 'categorias';
-  s1.append(el('h2', null, 'Ranking por categoría'));
-  s1.append(el('p', 'sub', 'Ordenado por primeros puestos; si hay empate, por segundos y después por terceros.'));
-  const grid = el('div', 'cats');
-  CATS.forEach((cat) => {
-    const card = el('article', 'card cat');
-    const head = el('div', 'cat-head'); head.append(el('h3', null, cat.t), el('p', null, cat.s)); card.append(head);
-    const body = el('div', 'cat-body');
-    const filas = medallero(d.puestos.filter((r) => r[1] === cat.k));
-    if (!filas.length) body.append(el('p', 'empty', 'Todavía sin datos.'));
-    else {
-      const lideres = filas.filter((f) => f.pos === 1);
-      const lead = el('div', 'leader'); const ph = el('div', 'ph'); const phs = el('div', 'phs'); lideres.forEach((f) => phs.append(avatar(f.nombre, 58))); ph.append(phs, el('span', 'badge', '🏆')); lead.append(ph);
-      const t = el('div'); t.append(el('div', 'nm', unir(lideres.map((f) => f.nombre))));
-      const tag = el('div', 'tag'); tag.append(lideres.length > 1 ? 'Empatados en el 1° lugar · ' : 'Líder · ', medallas(lideres[0]));
-      t.append(tag); lead.append(t); body.append(lead);
-      filas.filter((f) => f.pos !== 1).forEach((f) => {
-        const row = el('div', 'row'); const l = el('span', 'l');
-        l.append(el('span', 'pos', String(f.pos)), avatar(f.nombre, 28), el('span', null, f.nombre));
-        row.append(l, medallas(f)); body.append(row);
-      });
-    }
-    card.append(body); grid.append(card);
-  });
-  s1.append(grid); if (hayCats) view.append(s1);
+  if (d.puestos.some((r) => 'CME'.includes(r[1]))) {
+    const s1 = el('section'); s1.id = 'categorias';
+    s1.append(el('h2', null, t().catsH2));
+    s1.append(el('p', 'sub', t().catsSub));
+    const grid = el('div', 'cats');
+    ['C', 'M', 'E'].forEach((k) => {
+      const [titulo, sub] = t().cats[k];
+      const card = el('article', 'card cat');
+      const head = el('div', 'cat-head'); head.append(el('h3', null, titulo), el('p', null, sub)); card.append(head);
+      const body = el('div', 'cat-body');
+      const filas = medallero(d.puestos.filter((r) => r[1] === k));
+      if (!filas.length) body.append(el('p', 'empty', t().vacio));
+      else {
+        const lideres = filas.filter((f) => f.pos === 1);
+        const lead = el('div', 'leader'); const ph = el('div', 'ph'); const phs = el('div', 'phs'); lideres.forEach((f) => phs.append(avatar(f.nombre, 58))); ph.append(phs, el('span', 'badge', '🏆')); lead.append(ph);
+        const tt = el('div'); tt.append(el('div', 'nm', unir(lideres.map((f) => f.nombre))));
+        const tag = el('div', 'tag'); tag.append(lideres.length > 1 ? t().empate : t().lider, medallas(lideres[0]));
+        tt.append(tag); lead.append(tt); body.append(lead);
+        filas.filter((f) => f.pos !== 1).forEach((f) => {
+          const row = el('div', 'row'); const l = el('span', 'l');
+          l.append(el('span', 'pos', String(f.pos)), avatar(f.nombre, 28), el('span', null, f.nombre));
+          row.append(l, medallas(f)); body.append(row);
+        });
+      }
+      card.append(body); grid.append(card);
+    });
+    s1.append(grid); view.append(s1);
+  }
 
-  // Medallero general
   const s2 = el('section'); s2.id = 'medallero';
-  s2.append(el('h2', null, 'Medallero general'));
-  s2.append(el('p', 'sub', `Todas las medallas de ${year}, sumando las categorías${extras.length ? ' y el Challenge' : ''}.`));
+  s2.append(el('h2', null, t().medH2));
+  s2.append(el('p', 'sub', t().medSub(year, extras.length > 0)));
   const wrap = el('div', 'card tbl-wrap'); const tbl = el('table');
   const thead = el('thead'); const hr = el('tr');
-  [['#', ''], ['Loan Officer', ''], ['🥇', 'c'], ['🥈', 'c'], ['🥉', 'c'], ['Total', 'c']].forEach(([t, c]) => hr.append(el('th', c, t)));
+  [['#', ''], ['Loan Officer', ''], ['🥇', 'c'], ['🥈', 'c'], ['🥉', 'c'], ['Total', 'c']].forEach(([x, c]) => hr.append(el('th', c, x)));
   thead.append(hr); tbl.append(thead);
   const tb = el('tbody');
   general.forEach((f, i) => {
@@ -451,22 +573,21 @@ function render(year) {
   });
   tbl.append(tb); wrap.append(tbl); s2.append(wrap); view.append(s2);
 
-  // Mes a mes
   const s3 = el('section'); s3.id = 'meses';
-  s3.append(el('h2', null, 'Mes a mes'));
-  s3.append(el('p', 'sub', 'Quién subió al podio en cada mes.'));
+  s3.append(el('h2', null, t().mesH2));
+  s3.append(el('p', 'sub', t().mesSub));
   const months = el('div', 'months');
-  MESES.forEach((nombreMes, i) => {
+  t().meses.forEach((nombreMes, i) => {
     const mes = i + 1;
-    if (d.meses && !d.meses.includes(mes)) return;
     const filas = d.puestos.filter((r) => r[0] === mes);
     const box = el('article', 'card month' + (filas.length ? '' : ' off'));
     box.append(el('h3', null, nombreMes));
-    if (!filas.length) box.append(el('p', 'empty', (d.estadosMes && d.estadosMes[mes]) || '—'));
+    if (!filas.length) { const e = d.estadosMes && d.estadosMes[mes]; box.append(el('p', 'empty', e ? t().estados[e] : '—')); }
     ['C', 'M', 'E', 'G'].forEach((k) => {
       const deCat = filas.filter((r) => r[1] === k);
       if (!deCat.length) return;
-      const mc = el('div', 'mcat'); mc.append(el('div', 'lab', (CAT_LAB_ANIO[year] || {})[k] || CAT_LAB[k]));
+      const lab = k === 'G' && year === 2024 ? t().catLab.G2024 : t().catLab[k];
+      const mc = el('div', 'mcat'); mc.append(el('div', 'lab', lab));
       [1, 2, 3].forEach((p) => {
         const nombres = deCat.filter((r) => r[2] === p).map((r) => r[3]);
         if (nombres.length) mc.append(el('div', 'ln', `${MEDALLA[p]} ${unir(nombres)}`));
@@ -476,53 +597,84 @@ function render(year) {
     months.append(box);
   });
   s3.append(months); view.append(s3);
-
-  document.querySelectorAll('nav.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.year === String(year))));
 }
 
 /* ========= POSTS ========= */
 const PROXIMOS = [
-  { mes: 'Diciembre 2026', cuando: 'Fecha tentativa: 5 de enero de 2027', texto: 'Ganadores y categorías a confirmar. Se publica cuando salgan los resultados del mes.' }
+  { m: 12, y: 2026, fecha: '2027-01-05', texto: L('Ganadores y categorías a confirmar. Se publica cuando salgan los resultados del mes.', 'Winners and categories to be confirmed. It goes out once the month’s results are in.', 'Ganhadores e categorias a confirmar. Será publicado quando saírem os resultados do mês.') }
 ];
 const POSTS = [
-  { fecha: '2026-12-03', mes: 'Noviembre 2026', fmt: 'Post', imgs: ['2026-11'], ganadores: [['Jota Salazar', 'Cierres · Monto más alto']],
-    texto: 'Noviembre fue el mes de Jota: primer lugar en cierres y en monto más alto.\nDetrás de esos números hay clientes bien acompañados en cada decisión de financiamiento y operaciones llevadas hasta el cierre.\n¡Felicitaciones, Jota! Gran manera de cerrar el año.' },
-  { fecha: '2026-11-17', mes: 'Octubre 2026', fmt: '2 posts', imgs: ['2026-10a', '2026-10b'], ganadores: [['Michelle Vainstok', 'Expedientes ingresados'], ['Yesid López', 'Cierres']],
-    texto: 'Dos reconocimientos en octubre.\nMichelle fue primera en expedientes ingresados: cada file que avanza empieza con el trabajo de revisar cada caso con clientes y realtors desde la primera conversación.\nYesid fue primero en cierres: llevar un préstamo al closing pide seguimiento y coordinación en cada etapa.\n¡Felicitaciones a los dos!' },
-  { fecha: '2026-10-14', mes: 'Septiembre 2026', fmt: '2 posts', imgs: ['2026-09a', '2026-09b'], ganadores: [['Andrés Rivera', 'Cierres (compartido)'], ['Silvia Barreto', 'Cierres (compartido)'], ['Jota Salazar', 'Expedientes ingresados']],
-    texto: 'En septiembre, Andrés y Silvia compartieron el primer lugar en cierres: dos profesionales, un mismo logro y un gran mes para la oficina de Colombia.\nJota fue primero en expedientes ingresados.\nEn el podio también estuvieron Cheiva y Yesid en cierres, y Armando y Cheiva en expedientes. ¡Felicitaciones!' },
-  { fecha: '2026-09-11', mes: 'Agosto 2026', fmt: 'Carrusel', imgs: ['2026-08a', '2026-08b', '2026-08c'], ganadores: [['Team Di Grassi', '1.º · Cierres y monto'], ['Cheiva Fainstein', '2.º · Cierres y monto'], ['Jota Salazar', '3.º · Cierres y monto']],
-    texto: 'Agosto tuvo podio completo en cierres y monto más alto: primero el Team Di Grassi (Suzany y Stephanie), segunda Cheiva y tercero Jota.\nLos buenos resultados salen del foco, la constancia y el compromiso de todo el equipo. ¡Felicitaciones!' },
-  { fecha: '2026-08-19', mes: 'Julio 2026', fmt: 'Carrusel', imgs: ['2026-07a', '2026-07b', '2026-07c', '2026-07d'], ganadores: [['Alexandre Barretto', '1.º · Cierres y monto'], ['Yesid López', '2.º · Cierres'], ['Cheiva Fainstein', '3.º · Cierres · 1.º Expedientes']],
-    texto: 'En julio, Alexandre se quedó con el primer lugar en cierres y en monto más alto.\nEn cierres lo siguieron Yesid (2.º) y Cheiva (3.ª), y Cheiva además fue primera en expedientes ingresados.\nUn mes fuerte merece un reconocimiento fuerte. ¡Felicitaciones!' },
-  { fecha: '2026-07-09', mes: 'Junio 2026', fmt: 'Reels', imgs: [], ganadores: [['Team Di Grassi', 'Cierres'], ['Jota Salazar', 'Expedientes ingresados']],
-    texto: 'Cerramos junio con dos reconocimientos: el Team Di Grassi fue primero en cierres y Jota fue el Loan Officer con más expedientes ingresados.\nCada resultado se apoya en la confianza de clientes y aliados y en un trabajo rápido y bien hecho. ¡Felicitaciones!' },
-  { fecha: '2026-05-09', mes: 'Abril 2026', fmt: 'Reel', imgs: [], ganadores: [['Yesid López', 'Cierres · Monto más alto · Expedientes']],
-    texto: 'Abril en modo Fórmula 1: Yesid lideró en todas las categorías, con más expedientes ingresados, más cierres y el monto más alto.\nSu ritmo y profesionalismo marcan el estándar para todo el equipo. ¡Felicitaciones, Yesid! A por el próximo mes.' },
-  { fecha: '2026-04-08', mes: 'Marzo 2026', fmt: 'Reels', imgs: [], ganadores: [['Yesid López', '1.º Cierres · Monto más alto'], ['Jota Salazar', '1.º Expedientes']],
-    texto: 'En marzo hubo podio en dos categorías.\nExpedientes ingresados: 1.º Jota, 2.º Yesid y 3.º Team Di Grassi.\nCierres: 1.º Yesid, 2.º Andrés y 3.º Armando. Yesid además tuvo el monto más alto.\nGracias a cada uno por marcar el ritmo y representar a QKapital con excelencia.' },
-  { fecha: '2026-03-04', mes: 'Febrero 2026', fmt: 'Post', imgs: ['2026-02'], ganadores: [['Yesid López', 'Cierres · Monto más alto · Expedientes']],
-    texto: 'Febrero volvió a ser de Yesid: primero en cierres, en monto más alto y en expedientes ingresados.\nSu dedicación con clientes y aliados, y lo bien que conoce el proceso, se notan en el equipo todos los días. ¡Felicitaciones, Yesid!' },
-  { fecha: '2026-02-12', mes: 'Enero 2026', fmt: 'Post', imgs: ['2026-01'], ganadores: [['Yesid López', 'Cierres · Monto más alto · Expedientes']],
-    texto: 'Arrancamos 2026 rompiendo récords gracias al trabajo en equipo entre Loan Officers y el área operativa.\nYesid fue el Top Producer de enero, primero en las tres categorías. ¡Felicitaciones, Yesid!' },
-  { fecha: '2026-01-14', mes: 'Top Producer del año 2025', fmt: 'Post', imgs: ['2025-campeon'], ganadores: [['Armando del Olmo', 'Más préstamos y más volumen de 2025']],
-    texto: 'Armando es el Top Producer de 2025 por cantidad de préstamos y millones en volumen, y el Loan Officer con más primeros puestos del año.\n¡Felicitaciones, Armando, por un 2025 enorme!' }
+  { fecha: '2026-12-03', m: 11, y: 2026, fmt: 'post', imgs: ['2026-11'],
+    ganadores: [['Jota Salazar', L('Cierres · Monto más alto', 'Closings · Highest loan amount', 'Fechamentos · Maior valor')]],
+    texto: L('Noviembre fue el mes de Jota: primer lugar en cierres y en monto más alto.\nDetrás de esos números hay clientes bien acompañados en cada decisión de financiamiento y operaciones llevadas hasta el cierre.\n¡Felicitaciones, Jota! Gran manera de cerrar el año.',
+      'November belonged to Jota: first place in closings and in highest loan amount.\nBehind those numbers are clients supported through every financing decision and deals taken all the way to closing.\nCongratulations, Jota! A great way to wrap up the year.',
+      'Novembro foi o mês do Jota: primeiro lugar em fechamentos e em maior valor de empréstimo.\nPor trás desses números há clientes bem acompanhados em cada decisão de financiamento e operações levadas até o fechamento.\nParabéns, Jota! Ótima forma de fechar o ano.') },
+  { fecha: '2026-11-17', m: 10, y: 2026, fmt: 'posts2', imgs: ['2026-10a', '2026-10b'],
+    ganadores: [['Michelle Vainstok', L('Expedientes ingresados', 'Files submitted', 'Processos enviados')], ['Yesid López', L('Cierres', 'Closings', 'Fechamentos')]],
+    texto: L('Dos reconocimientos en octubre.\nMichelle fue primera en expedientes ingresados: cada file que avanza empieza con el trabajo de revisar cada caso con clientes y realtors desde la primera conversación.\nYesid fue primero en cierres: llevar un préstamo al closing pide seguimiento y coordinación en cada etapa.\n¡Felicitaciones a los dos!',
+      'Two recognitions in October.\nMichelle was first in files submitted: every file that moves forward starts with reviewing each case with clients and realtors from the very first conversation.\nYesid was first in closings: getting a loan to the closing table takes follow-through and coordination at every stage.\nCongratulations to both!',
+      'Dois reconhecimentos em outubro.\nMichelle foi a primeira em processos enviados: cada processo que avança começa com a revisão de cada caso com clientes e corretores desde a primeira conversa.\nYesid foi o primeiro em fechamentos: levar um empréstimo até o closing exige acompanhamento e coordenação em cada etapa.\nParabéns aos dois!') },
+  { fecha: '2026-10-14', m: 9, y: 2026, fmt: 'posts2', imgs: ['2026-09a', '2026-09b'],
+    ganadores: [['Andrés Rivera', L('Cierres (compartido)', 'Closings (shared)', 'Fechamentos (dividido)')], ['Silvia Barreto', L('Cierres (compartido)', 'Closings (shared)', 'Fechamentos (dividido)')], ['Jota Salazar', L('Expedientes ingresados', 'Files submitted', 'Processos enviados')]],
+    texto: L('En septiembre, Andrés y Silvia compartieron el primer lugar en cierres: dos profesionales, un mismo logro y un gran mes para la oficina de Colombia.\nJota fue primero en expedientes ingresados.\nEn el podio también estuvieron Cheiva y Yesid en cierres, y Armando y Cheiva en expedientes. ¡Felicitaciones!',
+      'In September, Andrés and Silvia shared first place in closings: two professionals, one achievement and a great month for the Colombia office.\nJota was first in files submitted.\nCheiva and Yesid also made the podium in closings, and Armando and Cheiva in files. Congratulations!',
+      'Em setembro, Andrés e Silvia dividiram o primeiro lugar em fechamentos: dois profissionais, uma mesma conquista e um grande mês para o escritório da Colômbia.\nJota foi o primeiro em processos enviados.\nNo pódio também estiveram Cheiva e Yesid em fechamentos, e Armando e Cheiva em processos. Parabéns!') },
+  { fecha: '2026-09-11', m: 8, y: 2026, fmt: 'carrusel', imgs: ['2026-08a', '2026-08b', '2026-08c'],
+    ganadores: [['Team Di Grassi', L('1.º · Cierres y monto', '1st · Closings & amount', '1º · Fechamentos e valor')], ['Cheiva Fainstein', L('2.º · Cierres y monto', '2nd · Closings & amount', '2º · Fechamentos e valor')], ['Jota Salazar', L('3.º · Cierres y monto', '3rd · Closings & amount', '3º · Fechamentos e valor')]],
+    texto: L('Agosto tuvo podio completo en cierres y monto más alto: primero el Team Di Grassi (Suzany y Stephanie), segunda Cheiva y tercero Jota.\nLos buenos resultados salen del foco, la constancia y el compromiso de todo el equipo. ¡Felicitaciones!',
+      'August had a full podium in closings and highest loan amount: Team Di Grassi (Suzany and Stephanie) first, Cheiva second and Jota third.\nGreat results come from focus, consistency and the commitment of the whole team. Congratulations!',
+      'Agosto teve pódio completo em fechamentos e maior valor de empréstimo: em primeiro o Team Di Grassi (Suzany e Stephanie), em segundo Cheiva e em terceiro Jota.\nBons resultados vêm do foco, da constância e do compromisso de toda a equipe. Parabéns!') },
+  { fecha: '2026-08-19', m: 7, y: 2026, fmt: 'carrusel', imgs: ['2026-07a', '2026-07b', '2026-07c', '2026-07d'],
+    ganadores: [['Alexandre Barretto', L('1.º · Cierres y monto', '1st · Closings & amount', '1º · Fechamentos e valor')], ['Yesid López', L('2.º · Cierres', '2nd · Closings', '2º · Fechamentos')], ['Cheiva Fainstein', L('3.º · Cierres · 1.º Expedientes', '3rd · Closings · 1st Files', '3º · Fechamentos · 1º Processos')]],
+    texto: L('En julio, Alexandre se quedó con el primer lugar en cierres y en monto más alto.\nEn cierres lo siguieron Yesid (2.º) y Cheiva (3.ª), y Cheiva además fue primera en expedientes ingresados.\nUn mes fuerte merece un reconocimiento fuerte. ¡Felicitaciones!',
+      'In July, Alexandre took first place in closings and in highest loan amount.\nIn closings he was followed by Yesid (2nd) and Cheiva (3rd), and Cheiva was also first in files submitted.\nA strong month deserves strong recognition. Congratulations!',
+      'Em julho, Alexandre ficou com o primeiro lugar em fechamentos e em maior valor de empréstimo.\nEm fechamentos, foi seguido por Yesid (2º) e Cheiva (3ª), e Cheiva também foi a primeira em processos enviados.\nUm mês forte merece um reconhecimento forte. Parabéns!') },
+  { fecha: '2026-07-09', m: 6, y: 2026, fmt: 'reels', imgs: [],
+    ganadores: [['Team Di Grassi', L('Cierres', 'Closings', 'Fechamentos')], ['Jota Salazar', L('Expedientes ingresados', 'Files submitted', 'Processos enviados')]],
+    texto: L('Cerramos junio con dos reconocimientos: el Team Di Grassi fue primero en cierres y Jota fue el Loan Officer con más expedientes ingresados.\nCada resultado se apoya en la confianza de clientes y aliados y en un trabajo rápido y bien hecho. ¡Felicitaciones!',
+      'We closed June with two recognitions: Team Di Grassi was first in closings and Jota was the Loan Officer with the most files submitted.\nEvery result rests on the trust of clients and partners and on fast, well-done work. Congratulations!',
+      'Fechamos junho com dois reconhecimentos: o Team Di Grassi foi o primeiro em fechamentos e Jota foi o Loan Officer com mais processos enviados.\nCada resultado se apoia na confiança de clientes e parceiros e em um trabalho rápido e bem feito. Parabéns!') },
+  { fecha: '2026-05-09', m: 4, y: 2026, fmt: 'reel', imgs: [],
+    ganadores: [['Yesid López', L('Cierres · Monto más alto · Expedientes', 'Closings · Highest loan amount · Files', 'Fechamentos · Maior valor · Processos')]],
+    texto: L('Abril en modo Fórmula 1: Yesid lideró en todas las categorías, con más expedientes ingresados, más cierres y el monto más alto.\nSu ritmo y profesionalismo marcan el estándar para todo el equipo. ¡Felicitaciones, Yesid! A por el próximo mes.',
+      'April in Formula 1 mode: Yesid led every category, with the most files submitted, the most closings and the highest loan amount.\nHis pace and professionalism set the standard for the whole team. Congratulations, Yesid! On to the next month.',
+      'Abril em modo Fórmula 1: Yesid liderou todas as categorias, com mais processos enviados, mais fechamentos e o maior valor de empréstimo.\nSeu ritmo e profissionalismo são a referência para toda a equipe. Parabéns, Yesid! Rumo ao próximo mês.') },
+  { fecha: '2026-04-08', m: 3, y: 2026, fmt: 'reels', imgs: [],
+    ganadores: [['Yesid López', L('1.º Cierres · Monto más alto', '1st Closings · Highest loan amount', '1º Fechamentos · Maior valor')], ['Jota Salazar', L('1.º Expedientes', '1st Files', '1º Processos')]],
+    texto: L('En marzo hubo podio en dos categorías.\nExpedientes ingresados: 1.º Jota, 2.º Yesid y 3.º Team Di Grassi.\nCierres: 1.º Yesid, 2.º Andrés y 3.º Armando. Yesid además tuvo el monto más alto.\nGracias a cada uno por marcar el ritmo y representar a QKapital con excelencia.',
+      'March had podiums in two categories.\nFiles submitted: 1st Jota, 2nd Yesid and 3rd Team Di Grassi.\nClosings: 1st Yesid, 2nd Andrés and 3rd Armando. Yesid also had the highest loan amount.\nThank you all for setting the pace and representing QKapital with excellence.',
+      'Em março houve pódio em duas categorias.\nProcessos enviados: 1º Jota, 2º Yesid e 3º Team Di Grassi.\nFechamentos: 1º Yesid, 2º Andrés e 3º Armando. Yesid também teve o maior valor de empréstimo.\nObrigado a cada um por marcar o ritmo e representar a QKapital com excelência.') },
+  { fecha: '2026-03-04', m: 2, y: 2026, fmt: 'post', imgs: ['2026-02'],
+    ganadores: [['Yesid López', L('Cierres · Monto más alto · Expedientes', 'Closings · Highest loan amount · Files', 'Fechamentos · Maior valor · Processos')]],
+    texto: L('Febrero volvió a ser de Yesid: primero en cierres, en monto más alto y en expedientes ingresados.\nSu dedicación con clientes y aliados, y lo bien que conoce el proceso, se notan en el equipo todos los días. ¡Felicitaciones, Yesid!',
+      'February belonged to Yesid again: first in closings, highest loan amount and files submitted.\nHis dedication to clients and partners, and how well he knows the process, show in the team every day. Congratulations, Yesid!',
+      'Fevereiro voltou a ser do Yesid: primeiro em fechamentos, em maior valor de empréstimo e em processos enviados.\nSua dedicação a clientes e parceiros, e o quanto ele conhece o processo, se notam na equipe todos os dias. Parabéns, Yesid!') },
+  { fecha: '2026-02-12', m: 1, y: 2026, fmt: 'post', imgs: ['2026-01'],
+    ganadores: [['Yesid López', L('Cierres · Monto más alto · Expedientes', 'Closings · Highest loan amount · Files', 'Fechamentos · Maior valor · Processos')]],
+    texto: L('Arrancamos 2026 rompiendo récords gracias al trabajo en equipo entre Loan Officers y el área operativa.\nYesid fue el Top Producer de enero, primero en las tres categorías. ¡Felicitaciones, Yesid!',
+      'We started 2026 breaking records thanks to teamwork between Loan Officers and the operations team.\nYesid was January’s Top Producer, first in all three categories. Congratulations, Yesid!',
+      'Começamos 2026 batendo recordes graças ao trabalho em equipe entre Loan Officers e a área operacional.\nYesid foi o Top Producer de janeiro, primeiro nas três categorias. Parabéns, Yesid!') },
+  { fecha: '2026-01-14', anual: 2025, fmt: 'post', imgs: ['2025-campeon'],
+    ganadores: [['Armando del Olmo', L('Más préstamos y más volumen de 2025', 'Most loans and highest volume of 2025', 'Mais empréstimos e maior volume de 2025')]],
+    texto: L('Armando es el Top Producer de 2025 por cantidad de préstamos y millones en volumen, y el Loan Officer con más primeros puestos del año.\n¡Felicitaciones, Armando, por un 2025 enorme!',
+      'Armando is the 2025 Top Producer by number of loans and millions in volume, and the Loan Officer with the most first places of the year.\nCongratulations, Armando, on a huge 2025!',
+      'Armando é o Top Producer de 2025 por quantidade de empréstimos e milhões em volume, e o Loan Officer com mais primeiros lugares do ano.\nParabéns, Armando, por um 2025 enorme!') }
 ];
-const MES_TXT = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const fechaLarga = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} de ${MES_TXT[m - 1]} de ${y}`; };
+const mesAnio = (p) => `${t().meses[p.m - 1]} ${p.y}`;
 
 function galeria(p) {
   const wrap = el('div', 'gal-wrap');
+  const titulo = p.anual ? t().topAnio(p.anual) : mesAnio(p);
   if (!p.imgs.length) {
     const f = el('div', 'ph-fallback');
-    const t = el('div', 't'); t.append(el('b', null, 'Top '), 'Producer');
-    f.append(t, el('div', 'm', p.mes));
+    const tt = el('div', 't'); tt.append(el('b', null, 'Top '), 'Producer');
+    f.append(tt, el('div', 'm', titulo));
     const phs = el('div', 'phs'); p.ganadores.forEach(([n]) => phs.append(avatar(n, 96))); f.append(phs);
     f.append(el('div', 'n', unir(p.ganadores.map(([n]) => n))));
     wrap.append(f); return wrap;
   }
   const g = el('div', 'gal');
-  p.imgs.forEach((src, i) => { const im = document.createElement('img'); im.src = `img/posts/${src}.jpg`; im.alt = `${p.mes} · imagen ${i + 1}`; im.loading = 'lazy'; g.append(im); });
+  p.imgs.forEach((src, i) => { const im = document.createElement('img'); im.src = `img/posts/${src}.jpg`; im.alt = `${titulo} · ${t().imagen} ${i + 1}`; im.loading = 'lazy'; g.append(im); });
   wrap.append(g);
   if (p.imgs.length > 1) {
     const c = el('span', 'gal-count', `1/${p.imgs.length}`); const dots = el('div', 'gal-dots');
@@ -537,69 +689,87 @@ function galeria(p) {
 }
 
 function renderPosts() {
-  const view = document.getElementById('view');
-  view.replaceChildren();
-  view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
-  view.append(el('p', 'kicker', 'QKapital Miami · Top Producers'));
+  const view = limpiarVista();
+  view.append(el('p', 'kicker', t().kicker2));
   const h1 = el('h1', 'title'); h1.append('Posts '); h1.append(el('span', 'red', '2026')); view.append(h1);
-  view.append(el('p', 'lead', 'Los reconocimientos que salieron este año, con el diseño y un mensaje para el equipo.'));
+  view.append(el('p', 'lead', t().postsLead));
 
-  const s0 = el('section'); s0.append(el('h2', null, 'Próximamente'));
-  PROXIMOS.forEach((x) => { const c = el('article', 'card soon'); c.append(el('div', 'when', x.cuando), el('h3', null, `Top Producer · ${x.mes}`), el('p', null, x.texto)); s0.append(c); });
+  const s0 = el('section'); s0.append(el('h2', null, t().prox));
+  PROXIMOS.forEach((x) => { const c = el('article', 'card soon'); c.append(el('div', 'when', t().tentativa(fechaLarga(x.fecha))), el('h3', null, `Top Producer · ${mesAnio(x)}`), el('p', null, tx(x.texto))); s0.append(c); });
   view.append(s0);
 
-  const s1 = el('section'); s1.append(el('h2', null, 'Publicados'));
+  const s1 = el('section'); s1.append(el('h2', null, t().publicados));
   const feed = el('div', 'feed');
   POSTS.forEach((p) => {
     const c = el('article', 'card post');
     const h = el('div', 'post-head');
-    const w = el('div', 'when'); w.append(`Publicado el ${fechaLarga(p.fecha)}`, el('span', 'fmt', p.fmt)); h.append(w);
-    const t = el('h3'); if (p.mes.startsWith('Top')) t.append(el('span', 'red', p.mes)); else { t.append(el('span', 'red', 'Top Producer '), p.mes); } h.append(t);
+    const w = el('div', 'when'); w.append(t().publicado(fechaLarga(p.fecha)), el('span', 'fmt', t().fmt[p.fmt])); h.append(w);
+    const hh = el('h3'); if (p.anual) hh.append(el('span', 'red', t().topAnio(p.anual))); else { hh.append(el('span', 'red', 'Top Producer '), mesAnio(p)); } h.append(hh);
     c.append(h, galeria(p));
     const ws = el('div', 'wins');
-    p.ganadores.forEach(([n, cat]) => { const r = el('div', 'win'); const tx = el('div'); tx.append(el('div', 'nm', n), el('div', 'ct', cat)); r.append(avatar(n, 34), tx); ws.append(r); });
-    c.append(ws, el('p', 'msg', p.texto));
+    p.ganadores.forEach(([n, cat]) => { const r = el('div', 'win'); const x = el('div'); x.append(el('div', 'nm', n), el('div', 'ct', tx(cat))); r.append(avatar(n, 34), x); ws.append(r); });
+    c.append(ws, el('p', 'msg', tx(p.texto)));
     feed.append(c);
   });
   s1.append(feed); view.append(s1);
-  document.querySelectorAll('nav.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.year === 'posts')));
 }
 
 /* ========= CAMPEONES ========= */
-function campeonDe(y) {
-  const d = DATA[y];
-  const extras = (d.challenges || []).flatMap((c) => c.podio.map(([pos, n]) => [0, 'Q', pos, n]));
-  const g = medallero(d.puestos.concat(extras));
-  return g.filter((f) => f.pos === 1);
-}
 function renderCampeones() {
-  const view = document.getElementById('view');
-  view.replaceChildren();
-  view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
-  view.append(el('p', 'kicker', 'QKapital Miami · Top Producers'));
-  const h1 = el('h1', 'title'); h1.append('Campeones '); h1.append(el('span', 'red', 'del año')); view.append(h1);
-  view.append(el('p', 'lead', 'El Top Producer de cada año.'));
+  const view = limpiarVista();
+  view.append(el('p', 'kicker', t().kicker2));
+  const h1 = el('h1', 'title'); h1.append(t().campH1[0]); h1.append(el('span', 'red', t().campH1[1])); view.append(h1);
+  view.append(el('p', 'lead', t().campLead));
   const box = el('div', 'champs');
   Object.keys(DATA).map(Number).sort((a, b) => b - a).forEach((y) => {
     const d = DATA[y];
     const card = el('article', 'ch-card');
     const top = el('div', 'ch-top');
-    const t = el('div');
+    const tt = el('div');
     let nombres, why, tag, ok = false;
-    if (d.campeon) { nombres = [d.campeon.nombre]; why = d.campeon.motivo; tag = 'Reconocimiento oficial'; ok = true; }
+    if (d.campeon) { nombres = [d.campeon.nombre]; why = tx(d.campeon.motivo); tag = t().tagOk; ok = true; }
     else {
-      const l = campeonDe(y); nombres = l.map((f) => f.nombre);
+      const l = medallero(d.puestos.concat(extrasDe(d))).filter((f) => f.pos === 1); nombres = l.map((f) => f.nombre);
       const o = l[0] ? l[0].o : 0;
-      if (y === 2026) { why = `Va primero con ${o} primeros puestos. Se define con el reconocimiento anual en enero.`; tag = 'En curso'; }
-      else { why = `Más primeros puestos del año (${o}), contando el Challenge del último trimestre. Ese año no hubo premio anual publicado.`; tag = 'Según el medallero'; }
+      if (y === 2026) { why = t().whyCurso(o); tag = t().tagCurso; } else { why = t().whyMed(o); tag = t().tagMed; }
     }
     const phs = el('div', 'phs'); nombres.forEach((n) => phs.append(avatar(n, 84)));
-    t.append(el('div', 'ch-year', String(y)), el('div', 'ch-lbl', 'Top Producer del año'), el('div', 'ch-name', unir(nombres)), el('div', 'ch-why', why), el('span', 'ch-tag' + (ok ? ' ok' : ''), tag));
-    top.append(phs, t); card.append(top);
+    tt.append(el('div', 'ch-year', String(y)), el('div', 'ch-lbl', t().campLbl), el('div', 'ch-name', unir(nombres)), el('div', 'ch-why', why), el('span', 'ch-tag' + (ok ? ' ok' : ''), tag));
+    top.append(phs, tt); card.append(top);
     box.append(card);
   });
   view.append(box);
 }
+
+/* ========= TEXTOS FIJOS E IDIOMA ========= */
+function textosFijos() {
+  document.documentElement.lang = LANG;
+  const nav = document.querySelector('nav.tabs'); nav.setAttribute('aria-label', t().tabsAria);
+  nav.querySelectorAll('button').forEach((b) => { b.textContent = t().tabs[b.dataset.year]; });
+  const det = document.querySelector('details.rules');
+  det.querySelector('summary').textContent = t().rulesT;
+  const ul = det.querySelector('ul'); ul.replaceChildren(...t().rules.map((r) => el('li', null, r)));
+  const lb = document.getElementById('lang-btn');
+  lb.setAttribute('aria-label', `${t().idioma}: ${LANGS.find(([k]) => k === LANG)[1]}`);
+  lb.querySelector('.code').textContent = LANG.toUpperCase();
+  document.querySelectorAll('#lang-menu button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.lang === LANG)));
+}
+(function idiomaUI() {
+  const btn = document.getElementById('lang-btn'); const menu = document.getElementById('lang-menu');
+  LANGS.forEach(([k, n]) => {
+    const b = el('button'); b.type = 'button'; b.dataset.lang = k; b.setAttribute('role', 'menuitemradio');
+    b.append(el('span', null, n), el('span', 'ck', '✓'));
+    b.addEventListener('click', () => {
+      LANG = k; try { localStorage.setItem('qk-lang', k); } catch (e) {}
+      cerrar(); textosFijos(); mostrar(yearFromHash());
+    });
+    menu.append(b);
+  });
+  const cerrar = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+  btn.addEventListener('click', (e) => { e.stopPropagation(); const abrir = menu.hidden; menu.hidden = !abrir; btn.setAttribute('aria-expanded', String(abrir)); });
+  document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target)) cerrar(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { cerrar(); btn.focus(); } });
+})();
 
 /* ========= NAVEGACIÓN ========= */
 const ANTERIORES = [2025, 2024];
@@ -609,7 +779,7 @@ function mostrar(v) {
   if (v === 'posts') renderPosts(); else if (v === 'campeones') renderCampeones(); else render(v);
   const tab = ANTERIORES.includes(v) ? 'anteriores' : String(v);
   if (tab === 'anteriores') {
-    const sub = el('div', 'subnav'); sub.setAttribute('aria-label', 'Años anteriores');
+    const sub = el('div', 'subnav'); sub.setAttribute('aria-label', t().anterioresAria);
     ANTERIORES.forEach((y) => { const b = el('button', null, String(y)); b.setAttribute('aria-pressed', String(y === v));
       b.addEventListener('click', () => { history.replaceState(null, '', '#' + y); mostrar(y); window.scrollTo({ top: 0, behavior: 'smooth' }); }); sub.append(b); });
     document.getElementById('view').prepend(sub);
@@ -623,6 +793,7 @@ document.querySelectorAll('nav.tabs button').forEach((b) => b.addEventListener('
   mostrar(v); window.scrollTo({ top: 0, behavior: 'smooth' });
 }));
 window.addEventListener('hashchange', () => mostrar(yearFromHash()));
+textosFijos();
 mostrar(yearFromHash());
 
 /* ========= PANTALLA DE ENTRADA ========= */
@@ -632,6 +803,25 @@ mostrar(yearFromHash());
   const hide = () => { sp.classList.add('out'); setTimeout(() => sp.remove(), 600); };
   sp.addEventListener('click', hide);
   setTimeout(hide, reduce ? 900 : 3700);
+})();
+
+/* ========= ACTUALIZACIÓN AUTOMÁTICA ========= */
+(function () {
+  const UPD = { es: 'Hay una versión nueva · Tocá para actualizar', en: 'A new version is available · Tap to update', pt: 'Há uma versão nova · Toque para atualizar' };
+  const huella = async () => { const r = await fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }); const s = await r.text(); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; };
+  let base = null, aviso = null;
+  huella().then((h) => { base = h; }).catch(() => {});
+  async function revisar(recargarSiHay) {
+    if (base === null) return;
+    try {
+      const h = await huella();
+      if (h === base) return;
+      if (recargarSiHay) { location.reload(); return; }
+      if (!aviso) { aviso = el('button', 'upd', UPD[LANG] || UPD.es); aviso.type = 'button'; aviso.addEventListener('click', () => location.reload()); document.body.append(aviso); }
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') revisar(true); });
+  setInterval(() => { if (document.visibilityState === 'visible') revisar(false); }, 60000);
 })();
 </script>
 </body>
