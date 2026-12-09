@@ -109,7 +109,7 @@ h2 { margin: 0 0 4px; font-family: var(--display); font-style: italic; font-weig
 .av-ini { border-radius: 50%; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; background: var(--navy); color: #fff; font-family: var(--display); font-style: italic; }
 .leader .ph { position: relative; flex: 0 0 auto; }
 .leader .ph .badge { position: absolute; right: -4px; bottom: -4px; font-size: 20px; line-height: 1; }
-.leader .phs { display: flex; }
+.leader .phs, .ph-fallback .phs, .podium .phs { display: flex; }
 .leader .phs > * + * { margin-left: -12px; }
 .row .l { align-items: center; }
 td.who { display: flex; align-items: center; gap: 10px; }
@@ -144,9 +144,9 @@ details.rules ul { padding-left: 1.2em; line-height: 1.6; }
 .foot .t { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
 
 /* Bottom tabs */
-nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(233,237,239,.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--line); padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 10px; }
-nav.tabs button { appearance: none; border: 0; background: transparent; color: var(--muted); font-family: var(--display); font-style: italic; font-weight: 500; font-size: 22px; padding: 8px 16px; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; align-items: center; line-height: 1; min-width: 96px; }
-nav.tabs button small { font-family: var(--sans); font-style: normal; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin-top: 4px; }
+nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(233,237,239,.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--line); padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 4px; }
+nav.tabs button { appearance: none; border: 0; background: transparent; color: var(--muted); font-family: var(--display); font-style: italic; font-weight: 500; font-size: 21px; padding: 8px 6px; border-radius: 999px; cursor: pointer; display: flex; flex-direction: column; align-items: center; line-height: 1; flex: 1; max-width: 104px; }
+nav.tabs button small { font-family: var(--sans); font-style: normal; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; margin-top: 4px; }
 nav.tabs button[aria-selected="true"] { background: var(--red); color: #fff; }
 /* Podio del Challenge */
 .chal { padding: 18px 16px 0; overflow: hidden; }
@@ -160,6 +160,36 @@ nav.tabs button[aria-selected="true"] { background: var(--red); color: #fff; }
 .podium .p1 .step { height: 120px; background: var(--red); }
 .podium .p2 .step { height: 88px; }
 .podium .p3 .step { height: 64px; opacity: .85; }
+/* Posts */
+.feed { display: grid; gap: 18px; }
+.post { overflow: hidden; padding: 0; }
+.post-head { padding: 14px 16px 10px; }
+.post-head .when { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.post-head .fmt { background: var(--navy); color: #fff; border-radius: 999px; padding: 2px 8px; font-size: 10px; letter-spacing: .08em; }
+.post-head h3 { margin: 6px 0 0; font-family: var(--display); font-style: italic; font-weight: 500; text-transform: uppercase; font-size: 24px; line-height: 1.05; }
+.post-head h3 .red { color: var(--red); }
+.gal-wrap { position: relative; background: var(--navy); }
+.gal { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.gal::-webkit-scrollbar { display: none; }
+.gal img { flex: 0 0 100%; width: 100%; height: auto; display: block; scroll-snap-align: start; object-fit: contain; max-height: 640px; }
+.gal-count { position: absolute; top: 10px; right: 10px; background: rgba(13,24,33,.75); color: #fff; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+.gal-dots { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
+.gal-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.45); }
+.gal-dots span.on { background: #fff; }
+.ph-fallback { background: radial-gradient(circle at 50% 30%, #1b2a36, var(--navy)); color: #fff; padding: 34px 16px 30px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+.ph-fallback .t { font-family: var(--display); font-style: italic; font-size: 34px; line-height: 1; text-transform: uppercase; }
+.ph-fallback .t b { color: var(--red); font-weight: 500; }
+.ph-fallback .m { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.ph-fallback .n { font-family: var(--display); font-style: italic; font-size: 22px; text-transform: uppercase; }
+.wins { padding: 12px 16px 0; display: grid; gap: 8px; }
+.win { display: flex; align-items: center; gap: 10px; }
+.win .nm { font-weight: 600; font-size: 14px; line-height: 1.2; }
+.win .ct { font-size: 12px; color: var(--red); font-weight: 600; }
+.msg { padding: 12px 16px 16px; font-size: 15px; line-height: 1.55; white-space: pre-line; }
+.soon { border: 2px dashed var(--line); background: transparent; box-shadow: none; padding: 16px; }
+.soon .when { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+.soon h3 { margin: 6px 0 4px; font-family: var(--display); font-style: italic; font-weight: 500; text-transform: uppercase; font-size: 24px; }
+.soon p { margin: 0; color: var(--muted); font-size: 14px; }
 nav.tabs button:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 </style>
 </head>
@@ -193,6 +223,7 @@ nav.tabs button:focus-visible { outline: 2px solid var(--navy); outline-offset: 
   <button role="tab" data-year="2026" aria-selected="true">2026<small>En curso</small></button>
   <button role="tab" data-year="2025" aria-selected="false">2025<small>Temporada</small></button>
   <button role="tab" data-year="2024" aria-selected="false">2024<small>Historial</small></button>
+  <button role="tab" data-year="posts" aria-selected="false">Posts<small>Del año</small></button>
 </nav>
 
 <script>
@@ -237,14 +268,16 @@ const DATA = {
     ]
   },
   2024: {
-    nota: 'Registro histórico: guardamos el Top Producer de diciembre y el Challenge del último trimestre.',
-    meses: [12],
+    nota: 'En 2024 se premiaba al Loan Officer del mes, sin categorías. Fuente: parrilla de QKapital Miami en ClickUp.',
+    estadosMes: { 1: 'Sin registro' },
     challenges: [
       { titulo: 'Último trimestre del año', cuando: 'Octubre a diciembre 2024 · publicado el 16 de enero de 2025',
         podio: [[1, 'Andrés Rivera'], [2, 'Armando del Olmo'], [3, 'Yesid López']] }
     ],
     puestos: [
-      [12,'G',1,'Andrés Rivera']
+      [2,'G',1,'Clayton Salazar'],[3,'G',1,'Silvia Barreto'],[4,'G',1,'Clayton Salazar'],[5,'G',1,'Nilda Gauna'],
+      [6,'G',1,'Yesid López'],[7,'G',1,'Armando del Olmo'],[8,'G',1,'Andrés Rivera'],[9,'G',1,'Armando del Olmo'],
+      [10,'G',1,'Alexandre Barretto'],[11,'G',1,'Yesid López'],[12,'G',1,'Andrés Rivera']
     ]
   }
 };
@@ -256,6 +289,7 @@ const CATS = [
   { k: 'E', t: 'Expedientes', s: 'Files submitted / loans originated', lab: 'Expedientes ingresados' }
 ];
 const CAT_LAB = { C: 'Cierres', M: 'Monto más alto', E: 'Expedientes ingresados', G: 'Top Producer del mes' };
+const CAT_LAB_ANIO = { 2024: { G: 'Loan Officer del mes' } };
 const MEDALLA = { 1: '🥇', 2: '🥈', 3: '🥉' };
 
 const FOTOS = {
@@ -416,7 +450,7 @@ function render(year) {
     ['C', 'M', 'E', 'G'].forEach((k) => {
       const deCat = filas.filter((r) => r[1] === k);
       if (!deCat.length) return;
-      const mc = el('div', 'mcat'); mc.append(el('div', 'lab', CAT_LAB[k]));
+      const mc = el('div', 'mcat'); mc.append(el('div', 'lab', (CAT_LAB_ANIO[year] || {})[k] || CAT_LAB[k]));
       [1, 2, 3].forEach((p) => {
         const nombres = deCat.filter((r) => r[2] === p).map((r) => r[3]);
         if (nombres.length) mc.append(el('div', 'ln', `${MEDALLA[p]} ${unir(nombres)}`));
@@ -430,15 +464,104 @@ function render(year) {
   document.querySelectorAll('nav.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.year === String(year))));
 }
 
+/* ========= POSTS ========= */
+const PROXIMOS = [
+  { mes: 'Diciembre 2026', cuando: 'Fecha tentativa: 5 de enero de 2027', texto: 'Ganadores y categorías a confirmar. Se publica cuando salgan los resultados del mes.' }
+];
+const POSTS = [
+  { fecha: '2026-12-03', mes: 'Noviembre 2026', fmt: 'Post', imgs: [], ganadores: [['Jota Salazar', 'Cierres · Monto más alto']],
+    texto: 'Noviembre fue el mes de Jota: primer lugar en cierres y en monto más alto.\nDetrás de esos números hay clientes bien acompañados en cada decisión de financiamiento y operaciones llevadas hasta el cierre.\n¡Felicitaciones, Jota! Gran manera de cerrar el año.' },
+  { fecha: '2026-11-17', mes: 'Octubre 2026', fmt: '2 posts', imgs: ['2026-10a', '2026-10b'], ganadores: [['Michelle Vainstok', 'Expedientes ingresados'], ['Yesid López', 'Cierres']],
+    texto: 'Dos reconocimientos en octubre.\nMichelle fue primera en expedientes ingresados: cada file que avanza empieza con el trabajo de revisar cada caso con clientes y realtors desde la primera conversación.\nYesid fue primero en cierres: llevar un préstamo al closing pide seguimiento y coordinación en cada etapa.\n¡Felicitaciones a los dos!' },
+  { fecha: '2026-10-14', mes: 'Septiembre 2026', fmt: '2 posts', imgs: ['2026-09a', '2026-09b'], ganadores: [['Andrés Rivera', 'Cierres (compartido)'], ['Silvia Barreto', 'Cierres (compartido)'], ['Jota Salazar', 'Expedientes ingresados']],
+    texto: 'En septiembre, Andrés y Silvia compartieron el primer lugar en cierres: dos profesionales, un mismo logro y un gran mes para la oficina de Colombia.\nJota fue primero en expedientes ingresados.\nEn el podio también estuvieron Cheiva y Yesid en cierres, y Armando y Cheiva en expedientes. ¡Felicitaciones!' },
+  { fecha: '2026-09-11', mes: 'Agosto 2026', fmt: 'Carrusel', imgs: ['2026-08a', '2026-08b', '2026-08c'], ganadores: [['Team Di Grassi', '1.º · Cierres y monto'], ['Cheiva Fainstein', '2.º · Cierres y monto'], ['Jota Salazar', '3.º · Cierres y monto']],
+    texto: 'Agosto tuvo podio completo en cierres y monto más alto: primero el Team Di Grassi (Suzany y Stephanie), segunda Cheiva y tercero Jota.\nLos buenos resultados salen del foco, la constancia y el compromiso de todo el equipo. ¡Felicitaciones!' },
+  { fecha: '2026-08-19', mes: 'Julio 2026', fmt: 'Carrusel', imgs: ['2026-07a', '2026-07b', '2026-07c', '2026-07d'], ganadores: [['Alexandre Barretto', '1.º · Cierres y monto'], ['Yesid López', '2.º · Cierres'], ['Cheiva Fainstein', '3.º · Cierres · 1.º Expedientes']],
+    texto: 'En julio, Alexandre se quedó con el primer lugar en cierres y en monto más alto.\nEn cierres lo siguieron Yesid (2.º) y Cheiva (3.ª), y Cheiva además fue primera en expedientes ingresados.\nUn mes fuerte merece un reconocimiento fuerte. ¡Felicitaciones!' },
+  { fecha: '2026-07-09', mes: 'Junio 2026', fmt: 'Reels', imgs: ['2026-06a', '2026-06b'], ganadores: [['Team Di Grassi', 'Cierres'], ['Jota Salazar', 'Expedientes ingresados']],
+    texto: 'Cerramos junio con dos reconocimientos: el Team Di Grassi fue primero en cierres y Jota fue el Loan Officer con más expedientes ingresados.\nCada resultado se apoya en la confianza de clientes y aliados y en un trabajo rápido y bien hecho. ¡Felicitaciones!' },
+  { fecha: '2026-05-09', mes: 'Abril 2026', fmt: 'Reel', imgs: ['2026-04'], ganadores: [['Yesid López', 'Cierres · Monto más alto · Expedientes']],
+    texto: 'Abril en modo Fórmula 1: Yesid lideró en todas las categorías, con más expedientes ingresados, más cierres y el monto más alto.\nSu ritmo y profesionalismo marcan el estándar para todo el equipo. ¡Felicitaciones, Yesid! A por el próximo mes.' },
+  { fecha: '2026-04-08', mes: 'Marzo 2026', fmt: 'Reels', imgs: ['2026-03a', '2026-03b', '2026-03c'], ganadores: [['Yesid López', '1.º Cierres · Monto más alto'], ['Jota Salazar', '1.º Expedientes']],
+    texto: 'En marzo hubo podio en dos categorías.\nExpedientes ingresados: 1.º Jota, 2.º Yesid y 3.º Team Di Grassi.\nCierres: 1.º Yesid, 2.º Andrés y 3.º Armando. Yesid además tuvo el monto más alto.\nGracias a cada uno por marcar el ritmo y representar a QKapital con excelencia.' },
+  { fecha: '2026-03-04', mes: 'Febrero 2026', fmt: 'Post', imgs: ['2026-02'], ganadores: [['Yesid López', 'Cierres · Monto más alto · Expedientes']],
+    texto: 'Febrero volvió a ser de Yesid: primero en cierres, en monto más alto y en expedientes ingresados.\nSu dedicación con clientes y aliados, y lo bien que conoce el proceso, se notan en el equipo todos los días. ¡Felicitaciones, Yesid!' },
+  { fecha: '2026-02-12', mes: 'Enero 2026', fmt: 'Post', imgs: ['2026-01'], ganadores: [['Yesid López', 'Cierres · Monto más alto · Expedientes']],
+    texto: 'Arrancamos 2026 rompiendo récords gracias al trabajo en equipo entre Loan Officers y el área operativa.\nYesid fue el Top Producer de enero, primero en las tres categorías. ¡Felicitaciones, Yesid!' },
+  { fecha: '2026-01-14', mes: 'Top Producer del año 2025', fmt: 'Post', imgs: ['2025-campeon'], ganadores: [['Armando del Olmo', 'Más préstamos y más volumen de 2025']],
+    texto: 'Armando es el Top Producer de 2025 por cantidad de préstamos y millones en volumen, y el Loan Officer con más primeros puestos del año.\n¡Felicitaciones, Armando, por un 2025 enorme!' }
+];
+const MES_TXT = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fechaLarga = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} de ${MES_TXT[m - 1]} de ${y}`; };
+
+function galeria(p) {
+  const wrap = el('div', 'gal-wrap');
+  if (!p.imgs.length) {
+    const f = el('div', 'ph-fallback');
+    const t = el('div', 't'); t.append(el('b', null, 'Top '), 'Producer');
+    f.append(t, el('div', 'm', p.mes));
+    const phs = el('div', 'phs'); p.ganadores.forEach(([n]) => phs.append(avatar(n, 96))); f.append(phs);
+    f.append(el('div', 'n', unir(p.ganadores.map(([n]) => n))));
+    wrap.append(f); return wrap;
+  }
+  const g = el('div', 'gal');
+  p.imgs.forEach((src, i) => { const im = document.createElement('img'); im.src = `img/posts/${src}.jpg`; im.alt = `${p.mes} · imagen ${i + 1}`; im.loading = 'lazy'; g.append(im); });
+  wrap.append(g);
+  if (p.imgs.length > 1) {
+    const c = el('span', 'gal-count', `1/${p.imgs.length}`); const dots = el('div', 'gal-dots');
+    p.imgs.forEach((_, i) => dots.append(el('span', i ? '' : 'on')));
+    g.addEventListener('scroll', () => {
+      const i = Math.round(g.scrollLeft / g.clientWidth);
+      c.textContent = `${i + 1}/${p.imgs.length}`; [...dots.children].forEach((d, j) => d.className = j === i ? 'on' : '');
+    }, { passive: true });
+    wrap.append(c, dots);
+  }
+  return wrap;
+}
+
+function renderPosts() {
+  const view = document.getElementById('view');
+  view.replaceChildren();
+  view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
+  view.append(el('p', 'kicker', 'QKapital Miami · Top Producers'));
+  const h1 = el('h1', 'title'); h1.append('Posts '); h1.append(el('span', 'red', '2026')); view.append(h1);
+  view.append(el('p', 'lead', 'Los reconocimientos que salieron este año, con el diseño y un mensaje para el equipo.'));
+
+  const s0 = el('section'); s0.append(el('h2', null, 'Próximamente'));
+  PROXIMOS.forEach((x) => { const c = el('article', 'card soon'); c.append(el('div', 'when', x.cuando), el('h3', null, `Top Producer · ${x.mes}`), el('p', null, x.texto)); s0.append(c); });
+  view.append(s0);
+
+  const s1 = el('section'); s1.append(el('h2', null, 'Publicados'));
+  const feed = el('div', 'feed');
+  POSTS.forEach((p) => {
+    const c = el('article', 'card post');
+    const h = el('div', 'post-head');
+    const w = el('div', 'when'); w.append(`Publicado el ${fechaLarga(p.fecha)}`, el('span', 'fmt', p.fmt)); h.append(w);
+    const t = el('h3'); if (p.mes.startsWith('Top')) t.append(el('span', 'red', p.mes)); else { t.append(el('span', 'red', 'Top Producer '), p.mes); } h.append(t);
+    c.append(h, galeria(p));
+    const ws = el('div', 'wins');
+    p.ganadores.forEach(([n, cat]) => { const r = el('div', 'win'); const tx = el('div'); tx.append(el('div', 'nm', n), el('div', 'ct', cat)); r.append(avatar(n, 34), tx); ws.append(r); });
+    c.append(ws, el('p', 'msg', p.texto));
+    feed.append(c);
+  });
+  s1.append(feed); view.append(s1);
+  document.querySelectorAll('nav.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.year === 'posts')));
+}
+
 /* ========= NAVEGACIÓN ========= */
-function yearFromHash() { const y = Number(location.hash.replace('#', '')); return DATA[y] ? y : 2026; }
+function yearFromHash() { const h = location.hash.replace('#', ''); if (h === 'posts') return 'posts'; const y = Number(h); return DATA[y] ? y : 2026; }
+function mostrar(v) {
+  document.querySelector('details.rules').hidden = v === 'posts';
+  if (v === 'posts') renderPosts(); else render(v);
+}
 document.querySelectorAll('nav.tabs button').forEach((b) => b.addEventListener('click', () => {
-  const y = Number(b.dataset.year);
-  if (location.hash !== '#' + y) history.replaceState(null, '', '#' + y);
-  render(y); window.scrollTo({ top: 0, behavior: 'smooth' });
+  const v = b.dataset.year === 'posts' ? 'posts' : Number(b.dataset.year);
+  if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+  mostrar(v); window.scrollTo({ top: 0, behavior: 'smooth' });
 }));
-window.addEventListener('hashchange', () => render(yearFromHash()));
-render(yearFromHash());
+window.addEventListener('hashchange', () => mostrar(yearFromHash()));
+mostrar(yearFromHash());
 
 /* ========= PANTALLA DE ENTRADA ========= */
 (function () {
