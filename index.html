@@ -26,12 +26,12 @@ body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 /* Splash */
 #splash { position: fixed; top: 0; left: 0; right: 0; height: 100vh; z-index: 50; background: radial-gradient(circle at 50% 50%, #ffffff 0%, #f3f5f7 38%, #e9edef 75%); overflow: hidden; transition: opacity .5s ease, visibility .5s; }
 #splash.out { opacity: 0; visibility: hidden; }
-.sp-stage { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.sp-stage { position: absolute; left: 50%; top: 44%; width: 0; height: 0; }
 .sp-x, .sp-y { position: absolute; left: 0; top: 0; }
 .sp-circle { position: absolute; left: -46px; top: -46px; width: 92px; height: 92px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 22px rgba(197,33,40,.22); }
 .sp-circle img { height: 64%; width: auto; display: block; margin-top: 4%; }
-.sp-logo { position: absolute; left: 50%; top: 50%; width: 200px; max-width: 56vw; height: auto; transform: translate(-50%, -50%); opacity: 0; }
-.sp-text { position: absolute; left: 0; right: 0; bottom: calc(58px + env(safe-area-inset-bottom)); text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.15; }
+.sp-logo { position: absolute; left: 50%; top: 44%; width: 200px; max-width: 56vw; height: auto; transform: translate(-50%, -50%); opacity: 0; }
+.sp-text { position: absolute; left: 0; right: 0; bottom: calc(92px + env(safe-area-inset-bottom)); text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.15; }
 .sp-text .a { display: block; font-weight: 700; font-size: 23px; color: #2b333b; letter-spacing: -.01em; }
 .sp-text .b { display: block; font-weight: 400; font-size: 21px; color: #6b7480; }
 @media (prefers-reduced-motion: no-preference) {
