@@ -281,7 +281,7 @@ const T = {
     estados: { sinPublicar: 'Sin publicar', enCurso: 'En curso: se carga cuando salga el reconocimiento', faltaCargar: 'Falta cargar', sinRegistro: 'Sin registro' },
     y: ' y ',
     fecha: (d, m, y) => `${d} de ${T.es.meses[m - 1].toLowerCase()} de ${y}`,
-    postsLead: 'Los reconocimientos que salieron este año, con el diseño y un mensaje para el equipo.',
+    postsLead: 'Todos los reconocimientos publicados, del más nuevo al más viejo, con el diseño y un mensaje para el equipo.',
     prox: 'Próximamente', publicados: 'Publicados', publicado: (f) => `Publicado el ${f}`, tentativa: (f) => `Fecha tentativa: ${f}`,
     fmt: { post: 'Post', posts2: '2 posts', carrusel: 'Carrusel', reel: 'Reel', reels: 'Reels' }, imagen: 'imagen',
     topAnio: (y) => `Top Producer del año ${y}`,
@@ -318,7 +318,7 @@ const T = {
     estados: { sinPublicar: 'Not published', enCurso: 'In progress: added once the recognition is out', faltaCargar: 'Not added yet', sinRegistro: 'No record' },
     y: ' and ',
     fecha: (d, m, y) => `${T.en.meses[m - 1]} ${d}, ${y}`,
-    postsLead: 'This year’s recognitions, with the design and a message for the team.',
+    postsLead: 'Every published recognition, newest first, with the design and a message for the team.',
     prox: 'Coming up', publicados: 'Published', publicado: (f) => `Published ${f}`, tentativa: (f) => `Tentative date: ${f}`,
     fmt: { post: 'Post', posts2: '2 posts', carrusel: 'Carousel', reel: 'Reel', reels: 'Reels' }, imagen: 'image',
     topAnio: (y) => `Top Producer of the year ${y}`,
@@ -355,7 +355,7 @@ const T = {
     estados: { sinPublicar: 'Não publicado', enCurso: 'Em andamento: entra quando sair o reconhecimento', faltaCargar: 'Falta carregar', sinRegistro: 'Sem registro' },
     y: ' e ',
     fecha: (d, m, y) => `${d} de ${T.pt.meses[m - 1].toLowerCase()} de ${y}`,
-    postsLead: 'Os reconhecimentos deste ano, com o design e uma mensagem para a equipe.',
+    postsLead: 'Todos os reconhecimentos publicados, do mais novo ao mais antigo, com o design e uma mensagem para a equipe.',
     prox: 'Em breve', publicados: 'Publicados', publicado: (f) => `Publicado em ${f}`, tentativa: (f) => `Data prevista: ${f}`,
     fmt: { post: 'Post', posts2: '2 posts', carrusel: 'Carrossel', reel: 'Reel', reels: 'Reels' }, imagen: 'imagem',
     topAnio: (y) => `Top Producer do ano ${y}`,
@@ -404,7 +404,7 @@ const DATA = {
   2025: {
     estado: 'parcial',
     campeon: { nombre: 'Armando del Olmo', motivo: L('Top Producer 2025 por cantidad de préstamos y millones en volumen', 'Top Producer 2025 by number of loans and millions in volume', 'Top Producer 2025 por quantidade de empréstimos e milhões em volume') },
-    estadosMes: { 1: 'sinPublicar', 12: 'faltaCargar' },
+    estadosMes: { 1: 'sinPublicar', 12: 'sinPublicar' },
     puestos: [
       [2,'G',1,'Armando del Olmo'],[2,'G',1,'Michelle Vainstok'],
       [3,'G',1,'Armando del Olmo'],
@@ -445,7 +445,9 @@ const FOTOS = {
   'Silvia Barreto': 'img/people/silvia-barreto.jpg',
   'Michelle Vainstok': 'img/people/michelle-vainstok.jpg',
   'Armando del Olmo': 'img/people/armando-del-olmo.jpg',
-  'Fernando Galíndez': 'img/people/fernando-galindez.jpg'
+  'Fernando Galíndez': 'img/people/fernando-galindez.jpg',
+  'Clayton Salazar': 'img/people/clayton-salazar.jpg',
+  'Nilda Gauna': 'img/people/nilda-gauna.jpg'
 };
 function avatar(nombre, size) {
   const src = FOTOS[nombre];
@@ -662,13 +664,133 @@ const POSTS = [
     ganadores: [['Armando del Olmo', L('Más préstamos y más volumen de 2025', 'Most loans and highest volume of 2025', 'Mais empréstimos e maior volume de 2025')]],
     texto: L('Armando es el Top Producer de 2025 por cantidad de préstamos y millones en volumen, y el Loan Officer con más primeros puestos del año.\n¡Felicitaciones, Armando, por un 2025 enorme!',
       'Armando is the 2025 Top Producer by number of loans and millions in volume, and the Loan Officer with the most first places of the year.\nCongratulations, Armando, on a huge 2025!',
-      'Armando é o Top Producer de 2025 por quantidade de empréstimos e milhões em volume, e o Loan Officer com mais primeiros lugares do ano.\nParabéns, Armando, por um 2025 enorme!') }
+      'Armando é o Top Producer de 2025 por quantidade de empréstimos e milhões em volume, e o Loan Officer com mais primeiros lugares do ano.\nParabéns, Armando, por um 2025 enorme!') },
+  { fecha: '2025-12-03', m: 11, y: 2025, fmt: 'carrusel', imgs: ['2025-11a', '2025-11b', '2025-11c'],
+    ganadores: [['Armando del Olmo', 'C M'], ['Team Di Grassi', 'E'], ['Kathelene Castiblanco', 'PR']],
+    texto: L('Noviembre cerró con Armando primero en cierres y en monto más alto, y el Team Di Grassi primero en expedientes ingresados.\nKathelene fue la Processor del mes. ¡Felicitaciones a los tres!',
+      'November closed with Armando first in closings and highest loan amount, and Team Di Grassi first in files submitted.\nKathelene was Processor of the month. Congratulations to all three!',
+      'Novembro fechou com Armando em primeiro em fechamentos e maior valor de empréstimo, e o Team Di Grassi em primeiro em processos enviados.\nKathelene foi a Processor do mês. Parabéns aos três!') },
+  { fecha: '2025-11-06', m: 10, y: 2025, fmt: 'carrusel', imgs: ['2025-10a', '2025-10b'],
+    ganadores: [['Alexandre Barretto', 'C M'], ['Jota Salazar', 'E']],
+    texto: L('En octubre, Alexandre fue primero en cierres y en monto más alto, y Jota fue el Loan Officer con más expedientes ingresados.\n¡Gran mes para los dos!',
+      'In October, Alexandre was first in closings and highest loan amount, and Jota was the Loan Officer with the most files submitted.\nA great month for both!',
+      'Em outubro, Alexandre foi o primeiro em fechamentos e maior valor de empréstimo, e Jota foi o Loan Officer com mais processos enviados.\nÓtimo mês para os dois!') },
+  { fecha: '2025-10-08', m: 9, y: 2025, fmt: 'carrusel', imgs: ['2025-09a', '2025-09b', '2025-09c'],
+    ganadores: [['Armando del Olmo', 'C RC'], ['Yesid López', 'E AL'], ['Jota Salazar', 'M']],
+    texto: L('Septiembre repartió el podio: Armando en cierres y reclutamiento, Yesid en expedientes y alianzas, y Jota en monto más alto.\nGracias por subir la vara cada mes.',
+      'September spread the podium around: Armando in closings and recruitment, Yesid in files and alliances, and Jota in highest loan amount.\nThank you for raising the bar every month.',
+      'Setembro dividiu o pódio: Armando em fechamentos e recrutamento, Yesid em processos e alianças, e Jota em maior valor de empréstimo.\nObrigado por elevar o padrão todo mês.') },
+  { fecha: '2025-09-04', m: 8, y: 2025, fmt: 'carrusel', imgs: ['2025-08a', '2025-08b', '2025-08c', '2025-08d'],
+    ganadores: [['Armando del Olmo', 'C'], ['Yesid López', 'E M AL'], ['Valentina Palacio', 'AE'], ['Michelle Vainstok', 'RC']],
+    texto: L('En agosto, Armando fue primero en cierres y Yesid lideró expedientes, monto más alto y alianzas.\nTambién reconocimos a Valentina, la AE con más ingresos, y a Michelle en reclutamiento. ¡Felicitaciones!',
+      'In August, Armando was first in closings and Yesid led files, highest loan amount and alliances.\nWe also recognized Valentina, the AE with the highest income, and Michelle in recruitment. Congratulations!',
+      'Em agosto, Armando foi o primeiro em fechamentos e Yesid liderou processos, maior valor de empréstimo e alianças.\nTambém reconhecemos Valentina, a AE com maior receita, e Michelle em recrutamento. Parabéns!') },
+  { fecha: '2025-08-05', m: 7, y: 2025, fmt: 'carrusel', imgs: ['2025-07a', '2025-07b', '2025-07c', '2025-07d', '2025-07e'],
+    ganadores: [['Armando del Olmo', 'C'], ['Michelle Vainstok', 'M'], ['Jota Salazar', 'E'], ['Kathlen Benevento', 'PR'], ['Jonathan Perez', 'AE']],
+    texto: L('Julio tuvo cinco reconocimientos: Armando en cierres, Michelle en monto más alto y Jota en expedientes ingresados.\nKathlen fue la Processor del mes y Jonathan el AE con más ingresos. ¡Felicitaciones a todos!',
+      'July had five recognitions: Armando in closings, Michelle in highest loan amount and Jota in files submitted.\nKathlen was Processor of the month and Jonathan the AE with the highest income. Congratulations to everyone!',
+      'Julho teve cinco reconhecimentos: Armando em fechamentos, Michelle em maior valor de empréstimo e Jota em processos enviados.\nKathlen foi a Processor do mês e Jonathan o AE com maior receita. Parabéns a todos!') },
+  { fecha: '2025-07-08', m: 6, y: 2025, fmt: 'post', imgs: ['2025-06'],
+    ganadores: [['Team Di Grassi', 'TP']],
+    texto: L('Junio fue del Team Di Grassi: Suzany y Stephanie, la dupla brasileña, fueron las Top Producers del mes.\n¡Gracias por representar con orgullo al equipo de Brasil!',
+      'June belonged to Team Di Grassi: Suzany and Stephanie, the Brazilian duo, were the Top Producers of the month.\nThank you for proudly representing the Brazilian team!',
+      'Junho foi do Team Di Grassi: Suzany e Stephanie, a dupla brasileira, foram as Top Producers do mês.\nObrigado por representarem com orgulho o time do Brasil!') },
+  { fecha: '2025-06-05', m: 5, y: 2025, fmt: 'carrusel', imgs: ['2025-05a', '2025-05b'],
+    ganadores: [['Armando del Olmo', 'C'], ['Michelle Vainstok', 'M'], ['Daniela Villaraga', 'CV'], ['Laura Kamin', 'PR']],
+    texto: L('En mayo, Armando fue primero en cantidad de préstamos y Michelle en monto más alto.\nTambién se destacaron Daniela como Converter y Laura como Processor. ¡Felicitaciones!',
+      'In May, Armando was first in number of loans and Michelle in highest loan amount.\nDaniela as Converter and Laura as Processor also stood out. Congratulations!',
+      'Em maio, Armando foi o primeiro em quantidade de empréstimos e Michelle em maior valor de empréstimo.\nTambém se destacaram Daniela como Converter e Laura como Processor. Parabéns!') },
+  { fecha: '2025-05-09', m: 4, y: 2025, fmt: 'carrusel', imgs: ['2025-04a', '2025-04b'],
+    ganadores: [['Fernando Galíndez', 'M'], ['Armando del Olmo', 'C']],
+    texto: L('La excelencia no es un acto, es un hábito.\nEn abril, Fernando fue reconocido por el mayor monto financiado y Armando por la mayor cantidad de préstamos. ¡Felicitaciones!',
+      'Excellence is not an act, it’s a habit.\nIn April, Fernando was recognized for the highest loan amount and Armando for the most loans closed. Congratulations!',
+      'A excelência não é um ato, é um hábito.\nEm abril, Fernando foi reconhecido pelo maior valor financiado e Armando pela maior quantidade de empréstimos. Parabéns!') },
+  { fecha: '2025-04-07', m: 3, y: 2025, fmt: 'post', imgs: ['2025-03'],
+    ganadores: [['Armando del Olmo', 'TP']],
+    texto: L('Armando fue el Top Producer de marzo, con la mayor cantidad de operaciones cerradas del mes.\nGracias por tu compromiso y por liderar con el ejemplo.',
+      'Armando was March’s Top Producer, with the most transactions closed that month.\nThank you for your commitment and for leading by example.',
+      'Armando foi o Top Producer de março, com a maior quantidade de operações fechadas no mês.\nObrigado pelo compromisso e por liderar pelo exemplo.') },
+  { fecha: '2025-03-12', m: 2, y: 2025, fmt: 'carrusel', imgs: ['2025-02a', '2025-02b'],
+    ganadores: [['Armando del Olmo', 'TP'], ['Michelle Vainstok', 'TP']],
+    texto: L('Armando y Michelle fueron los Top Producers de febrero.\nSu dedicación para cerrar operaciones marca la diferencia en el equipo. ¡Felicitaciones a los dos!',
+      'Armando and Michelle were February’s Top Producers.\nTheir dedication to closing deals makes a difference for the team. Congratulations to both!',
+      'Armando e Michelle foram os Top Producers de fevereiro.\nA dedicação deles para fechar operações faz a diferença na equipe. Parabéns aos dois!') },
+  { fecha: '2025-01-16', reto: 2024, fmt: 'post', imgs: [],
+    titulo: L('Challenge del último trimestre 2024', 'Last-quarter Challenge 2024', 'Challenge do último trimestre de 2024'),
+    ganadores: [['Andrés Rivera', L('1.º puesto', '1st place', '1º lugar')], ['Armando del Olmo', L('2.º puesto', '2nd place', '2º lugar')], ['Yesid López', L('3.º puesto', '3rd place', '3º lugar')]],
+    texto: L('El Challenge de octubre a diciembre 2024 terminó con Andrés en el primer puesto, Armando segundo y Yesid tercero.\n¡Felicitaciones al podio!',
+      'The October–December 2024 Challenge ended with Andrés in first place, Armando second and Yesid third.\nCongratulations to the podium!',
+      'O Challenge de outubro a dezembro de 2024 terminou com Andrés em primeiro lugar, Armando em segundo e Yesid em terceiro.\nParabéns ao pódio!') },
+  { fecha: '2025-01-07', m: 12, y: 2024, fmt: 'post', imgs: ['2024-12'],
+    ganadores: [['Andrés Rivera', 'TP']],
+    texto: L('Andrés cerró 2024 como Top Producer de diciembre.\nSu dedicación y su enfoque estratégico se tradujeron en un gran cierre de año. ¡Felicitaciones!',
+      'Andrés closed 2024 as December’s Top Producer.\nHis dedication and strategic focus turned into a great end to the year. Congratulations!',
+      'Andrés fechou 2024 como Top Producer de dezembro.\nSua dedicação e seu foco estratégico resultaram em um ótimo fim de ano. Parabéns!') },
+  { fecha: '2024-12-15', m: 11, y: 2024, fmt: 'post', imgs: ['2024-11'],
+    ganadores: [['Yesid López', 'TP']],
+    texto: L('Yesid fue el Top Producer de noviembre.\nSu dedicación, su experiencia y su compromiso dieron resultados sobresalientes. ¡Felicitaciones, Yesid!',
+      'Yesid was November’s Top Producer.\nHis dedication, expertise and commitment delivered outstanding results. Congratulations, Yesid!',
+      'Yesid foi o Top Producer de novembro.\nSua dedicação, experiência e compromisso trouxeram resultados excelentes. Parabéns, Yesid!') },
+  { fecha: '2024-11-12', m: 10, y: 2024, fmt: 'post', imgs: ['2024-10'],
+    ganadores: [['Alexandre Barretto', 'LO']],
+    texto: L('Alexandre fue el Loan Officer destacado de octubre.\nSu habilidad y su dedicación al servicio son clave para el estándar de excelencia de QKapital. ¡Un aplauso!',
+      'Alexandre was October’s featured Loan Officer.\nHis skill and dedication to service are key to QKapital’s standard of excellence. A round of applause!',
+      'Alexandre foi o Loan Officer destaque de outubro.\nSua habilidade e dedicação ao atendimento são essenciais para o padrão de excelência da QKapital. Uma salva de palmas!') },
+  { fecha: '2024-10-04', m: 9, y: 2024, fmt: 'post', imgs: ['2024-09'],
+    ganadores: [['Armando del Olmo', 'TP']],
+    texto: L('Armando fue el Top Producer de septiembre.\nSu dedicación y su compromiso con un servicio excepcional nos inspiran a todos. ¡Gracias, Armando!',
+      'Armando was September’s Top Producer.\nHis dedication and commitment to exceptional service inspire all of us. Thank you, Armando!',
+      'Armando foi o Top Producer de setembro.\nSua dedicação e seu compromisso com um atendimento excepcional inspiram a todos nós. Obrigado, Armando!') },
+  { fecha: '2024-09-04', m: 8, y: 2024, fmt: 'carrusel', imgs: ['2024-08a', '2024-08b', '2024-08c'],
+    ganadores: [['Andrés Rivera', 'LO'], ['María Gabriela', 'OP'], ['Laura Kamin', 'PR']],
+    texto: L('En agosto, Andrés fue el Loan Officer del mes, María Gabriela la mejor Opener y Laura la Processor estrella.\n¡Felicitaciones a los tres!',
+      'In August, Andrés was Loan Officer of the month, María Gabriela the top Opener and Laura the star Processor.\nCongratulations to all three!',
+      'Em agosto, Andrés foi o Loan Officer do mês, María Gabriela a melhor Opener e Laura a Processor destaque.\nParabéns aos três!') },
+  { fecha: '2024-08-05', m: 7, y: 2024, fmt: 'carrusel', imgs: ['2024-07a', '2024-07b', '2024-07c'],
+    ganadores: [['Armando del Olmo', 'LO'], ['Gonzalo Avalos', 'OP'], ['Caren Moreno', 'PR']],
+    texto: L('En julio, Armando fue el Loan Officer del mes, Gonzalo el Top Opener y Caren la Top Processor.\n¡Felicitaciones por un gran mes!',
+      'In July, Armando was Loan Officer of the month, Gonzalo the Top Opener and Caren the Top Processor.\nCongratulations on a great month!',
+      'Em julho, Armando foi o Loan Officer do mês, Gonzalo o Top Opener e Caren a Top Processor.\nParabéns por um ótimo mês!') },
+  { fecha: '2024-07-08', m: 6, y: 2024, fmt: 'carrusel', imgs: ['2024-06a', '2024-06b', '2024-06c'],
+    ganadores: [['Yesid López', 'LO'], ['Nadiuska Vilchez', 'OP'], ['Laura Kamin', 'PR']],
+    texto: L('En junio, Yesid fue el Loan Officer del mes, Nadiuska la Top Opener y Laura la Processor del mes.\n¡Felicitaciones!',
+      'In June, Yesid was Loan Officer of the month, Nadiuska the Top Opener and Laura Processor of the month.\nCongratulations!',
+      'Em junho, Yesid foi o Loan Officer do mês, Nadiuska a Top Opener e Laura a Processor do mês.\nParabéns!') },
+  { fecha: '2024-06-10', m: 5, y: 2024, fmt: 'carrusel', imgs: ['2024-05a', '2024-05b', '2024-05c'],
+    ganadores: [['Nilda Gauna', 'LO'], ['María Gabriela', 'OP'], ['Caren Moreno', 'PR']],
+    texto: L('En mayo, Nilda fue la Loan Officer del mes, María Gabriela la Top Opener y Caren la Processor del mes.\n¡Felicitaciones a las tres!',
+      'In May, Nilda was Loan Officer of the month, María Gabriela the Top Opener and Caren Processor of the month.\nCongratulations to all three!',
+      'Em maio, Nilda foi a Loan Officer do mês, María Gabriela a Top Opener e Caren a Processor do mês.\nParabéns às três!') },
+  { fecha: '2024-05-06', m: 4, y: 2024, fmt: 'carrusel', imgs: ['2024-04a', '2024-04b', '2024-04c'],
+    ganadores: [['Clayton Salazar', 'LO'], ['Nadiuska Vilchez', 'OP'], ['Jennifer Rico', 'PR']],
+    texto: L('En abril, Clayton fue el Loan Officer del mes, Nadiuska la Top Opener y Jennifer la Processor del mes.\n¡Felicitaciones!',
+      'In April, Clayton was Loan Officer of the month, Nadiuska the Top Opener and Jennifer Processor of the month.\nCongratulations!',
+      'Em abril, Clayton foi o Loan Officer do mês, Nadiuska a Top Opener e Jennifer a Processor do mês.\nParabéns!') },
+  { fecha: '2024-04-08', m: 3, y: 2024, fmt: 'carrusel', imgs: ['2024-03a', '2024-03b', '2024-03c'],
+    ganadores: [['Silvia Barreto', 'LO'], ['Nadiuska Vilchez', 'OP'], ['Laura Kamin', 'PR']],
+    texto: L('En marzo, Silvia fue la Loan Officer del mes, Nadiuska la Top Opener y Laura la Processor del mes.\nCada una es una pieza clave del equipo. ¡Felicitaciones!',
+      'In March, Silvia was Loan Officer of the month, Nadiuska the Top Opener and Laura Processor of the month.\nEach of them is a key part of the team. Congratulations!',
+      'Em março, Silvia foi a Loan Officer do mês, Nadiuska a Top Opener e Laura a Processor do mês.\nCada uma é peça-chave da equipe. Parabéns!') },
+  { fecha: '2024-03-12', m: 2, y: 2024, fmt: 'carrusel', imgs: ['2024-02c', '2024-02b', '2024-02a'],
+    ganadores: [['Clayton Salazar', 'LO'], ['María Gabriela', 'OP'], ['Jennifer Rico', 'PR']],
+    texto: L('En febrero, Clayton fue el Loan Officer del mes, María Gabriela la Opener del mes y Jennifer la Processor del mes.\nJuntos seguimos construyendo QKapital. ¡Felicitaciones!',
+      'In February, Clayton was Loan Officer of the month, María Gabriela Opener of the month and Jennifer Processor of the month.\nTogether we keep building QKapital. Congratulations!',
+      'Em fevereiro, Clayton foi o Loan Officer do mês, María Gabriela a Opener do mês e Jennifer a Processor do mês.\nJuntos seguimos construindo a QKapital. Parabéns!') }
 ];
 const mesAnio = (p) => `${t().meses[p.m - 1]} ${p.y}`;
+const ROLES = {
+  C: L('Cierres', 'Closings', 'Fechamentos'), M: L('Monto más alto', 'Highest loan amount', 'Maior valor'), E: L('Expedientes ingresados', 'Files submitted', 'Processos enviados'),
+  TP: L('Top Producer del mes', 'Top Producer of the month', 'Top Producer do mês'), LO: L('Loan Officer del mes', 'Loan Officer of the month', 'Loan Officer do mês'),
+  OP: L('Opener del mes', 'Opener of the month', 'Opener do mês'), PR: L('Processor del mes', 'Processor of the month', 'Processor do mês'),
+  AE: L('AE con más ingresos', 'AE with the highest income', 'AE com maior receita'), CV: L('Converter del mes', 'Converter of the month', 'Converter do mês'),
+  RC: L('Reclutamiento', 'Recruitment', 'Recrutamento'), AL: L('Alianzas', 'Alliances', 'Alianças')
+};
+const rol = (c) => typeof c === 'string' ? c.split(' ').map((k) => tx(ROLES[k])).join(' · ') : tx(c);
+const tituloPost = (p) => p.titulo ? tx(p.titulo) : p.anual ? t().topAnio(p.anual) : mesAnio(p);
 
 function galeria(p) {
   const wrap = el('div', 'gal-wrap');
-  const titulo = p.anual ? t().topAnio(p.anual) : mesAnio(p);
+  const titulo = tituloPost(p);
   if (!p.imgs.length) {
     const f = el('div', 'ph-fallback');
     const tt = el('div', 't'); tt.append(el('b', null, 'Top '), 'Producer');
@@ -695,27 +817,30 @@ function galeria(p) {
 function renderPosts() {
   const view = limpiarVista();
   view.append(el('p', 'kicker', t().kicker2));
-  const h1 = el('h1', 'title'); h1.append('Posts '); h1.append(el('span', 'red', '2026')); view.append(h1);
+  const h1 = el('h1', 'title'); h1.append('Top '); h1.append(el('span', 'red', 'Posts')); view.append(h1);
   view.append(el('p', 'lead', t().postsLead));
 
   const s0 = el('section'); s0.append(el('h2', null, t().prox));
   PROXIMOS.forEach((x) => { const c = el('article', 'card soon'); c.append(el('div', 'when', t().tentativa(fechaLarga(x.fecha))), el('h3', null, `Top Producer · ${mesAnio(x)}`), el('p', null, tx(x.texto))); s0.append(c); });
   view.append(s0);
 
-  const s1 = el('section'); s1.append(el('h2', null, t().publicados));
-  const feed = el('div', 'feed');
-  POSTS.forEach((p) => {
-    const c = el('article', 'card post');
-    const h = el('div', 'post-head');
-    const w = el('div', 'when'); w.append(t().publicado(fechaLarga(p.fecha)), el('span', 'fmt', t().fmt[p.fmt])); h.append(w);
-    const hh = el('h3'); if (p.anual) hh.append(el('span', 'red', t().topAnio(p.anual))); else { hh.append(el('span', 'red', 'Top Producer '), mesAnio(p)); } h.append(hh);
-    c.append(h, galeria(p));
-    const ws = el('div', 'wins');
-    p.ganadores.forEach(([n, cat]) => { const r = el('div', 'win'); const x = el('div'); x.append(el('div', 'nm', n), el('div', 'ct', tx(cat))); r.append(avatar(n, 34), x); ws.append(r); });
-    c.append(ws, el('p', 'msg', tx(p.texto)));
-    feed.append(c);
+  const grupo = (p) => p.anual || p.reto || p.y;
+  [...new Set(POSTS.map(grupo))].sort((x, y) => y - x).forEach((anio) => {
+    const s1 = el('section'); s1.append(el('h2', null, `${t().publicados} · ${anio}`));
+    const feed = el('div', 'feed');
+    POSTS.filter((p) => grupo(p) === anio).sort((x, y) => y.fecha.localeCompare(x.fecha)).forEach((p) => {
+      const c = el('article', 'card post');
+      const h = el('div', 'post-head');
+      const w = el('div', 'when'); w.append(t().publicado(fechaLarga(p.fecha)), el('span', 'fmt', t().fmt[p.fmt])); h.append(w);
+      const hh = el('h3'); if (p.titulo || p.anual) hh.append(el('span', 'red', tituloPost(p))); else { hh.append(el('span', 'red', 'Top Producer '), mesAnio(p)); } h.append(hh);
+      c.append(h, galeria(p));
+      const ws = el('div', 'wins');
+      p.ganadores.forEach(([n, cat]) => { const r = el('div', 'win'); const x = el('div'); x.append(el('div', 'nm', n), el('div', 'ct', rol(cat))); r.append(avatar(n, 34), x); ws.append(r); });
+      c.append(ws, el('p', 'msg', tx(p.texto)));
+      feed.append(c);
+    });
+    s1.append(feed); view.append(s1);
   });
-  s1.append(feed); view.append(s1);
 }
 
 /* ========= CAMPEONES ========= */
