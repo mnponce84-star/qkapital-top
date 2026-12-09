@@ -282,7 +282,7 @@ const T = {
     y: ' y ',
     fecha: (d, m, y) => `${d} de ${T.es.meses[m - 1].toLowerCase()} de ${y}`,
     postsLead: 'Todos los reconocimientos publicados, del más nuevo al más viejo, con el diseño y un mensaje para el equipo.',
-    prox: 'Próximamente', publicados: 'Publicados', publicado: (f) => `Publicado el ${f}`, tentativa: (f) => `Fecha tentativa: ${f}`,
+    sinFecha: 'Fecha sin confirmar', prox: 'Próximamente', publicados: 'Publicados', publicado: (f) => `Publicado el ${f}`, tentativa: (f) => `Fecha tentativa: ${f}`,
     fmt: { post: 'Post', posts2: '2 posts', carrusel: 'Carrusel', reel: 'Reel', reels: 'Reels' }, imagen: 'imagen',
     topAnio: (y) => `Top Producer del año ${y}`,
     campH1: ['Campeones ', 'del año'], campLead: 'El Top Producer de cada año.', campLbl: 'Top Producer del año',
@@ -319,7 +319,7 @@ const T = {
     y: ' and ',
     fecha: (d, m, y) => `${T.en.meses[m - 1]} ${d}, ${y}`,
     postsLead: 'Every published recognition, newest first, with the design and a message for the team.',
-    prox: 'Coming up', publicados: 'Published', publicado: (f) => `Published ${f}`, tentativa: (f) => `Tentative date: ${f}`,
+    sinFecha: 'Date not confirmed', prox: 'Coming up', publicados: 'Published', publicado: (f) => `Published ${f}`, tentativa: (f) => `Tentative date: ${f}`,
     fmt: { post: 'Post', posts2: '2 posts', carrusel: 'Carousel', reel: 'Reel', reels: 'Reels' }, imagen: 'image',
     topAnio: (y) => `Top Producer of the year ${y}`,
     campH1: ['Champions ', 'of the year'], campLead: 'Each year’s Top Producer.', campLbl: 'Top Producer of the year',
@@ -356,7 +356,7 @@ const T = {
     y: ' e ',
     fecha: (d, m, y) => `${d} de ${T.pt.meses[m - 1].toLowerCase()} de ${y}`,
     postsLead: 'Todos os reconhecimentos publicados, do mais novo ao mais antigo, com o design e uma mensagem para a equipe.',
-    prox: 'Em breve', publicados: 'Publicados', publicado: (f) => `Publicado em ${f}`, tentativa: (f) => `Data prevista: ${f}`,
+    sinFecha: 'Data não confirmada', prox: 'Em breve', publicados: 'Publicados', publicado: (f) => `Publicado em ${f}`, tentativa: (f) => `Data prevista: ${f}`,
     fmt: { post: 'Post', posts2: '2 posts', carrusel: 'Carrossel', reel: 'Reel', reels: 'Reels' }, imagen: 'imagem',
     topAnio: (y) => `Top Producer do ano ${y}`,
     campH1: ['Campeões ', 'do ano'], campLead: 'O Top Producer de cada ano.', campLbl: 'Top Producer do ano',
@@ -385,13 +385,14 @@ const fechaLarga = (iso) => { const [y, m, d] = iso.split('-').map(Number); retu
 const DATA = {
   2026: {
     estado: 'en curso',
-    estadosMes: { 5: 'sinPublicar', 12: 'enCurso' },
+    estadosMes: { 12: 'enCurso' },
     puestos: [
       [1,'C',1,'Yesid López'],[1,'M',1,'Yesid López'],[1,'E',1,'Yesid López'],
       [2,'C',1,'Yesid López'],[2,'M',1,'Yesid López'],[2,'E',1,'Yesid López'],
       [3,'E',1,'Jota Salazar'],[3,'E',2,'Yesid López'],[3,'E',3,'Team Di Grassi'],
       [3,'C',1,'Yesid López'],[3,'C',2,'Andrés Rivera'],[3,'C',3,'Armando del Olmo'],[3,'M',1,'Yesid López'],
       [4,'C',1,'Yesid López'],[4,'M',1,'Yesid López'],[4,'E',1,'Yesid López'],
+      [5,'C',1,'Yesid López'],[5,'M',1,'Yesid López'],[5,'E',1,'Yesid López'],
       [6,'C',1,'Team Di Grassi'],[6,'E',1,'Jota Salazar'],
       [7,'C',1,'Alexandre Barretto'],[7,'M',1,'Alexandre Barretto'],[7,'C',2,'Yesid López'],[7,'C',3,'Cheiva Fainstein'],[7,'E',1,'Cheiva Fainstein'],
       [8,'C',1,'Team Di Grassi'],[8,'M',1,'Team Di Grassi'],[8,'C',2,'Cheiva Fainstein'],[8,'M',2,'Cheiva Fainstein'],[8,'C',3,'Jota Salazar'],[8,'M',3,'Jota Salazar'],
@@ -640,6 +641,11 @@ const POSTS = [
     texto: L('Cerramos junio con dos reconocimientos: el Team Di Grassi fue primero en cierres y Jota fue el Loan Officer con más expedientes ingresados.\nCada resultado se apoya en la confianza de clientes y aliados y en un trabajo rápido y bien hecho. ¡Felicitaciones!',
       'We closed June with two recognitions: Team Di Grassi was first in closings and Jota was the Loan Officer with the most files submitted.\nEvery result rests on the trust of clients and partners and on fast, well-done work. Congratulations!',
       'Fechamos junho com dois reconhecimentos: o Team Di Grassi foi o primeiro em fechamentos e Jota foi o Loan Officer com mais processos enviados.\nCada resultado se apoia na confiança de clientes e parceiros e em um trabalho rápido e bem feito. Parabéns!') },
+  { fecha: '2026-06-10', sinFecha: true, m: 5, y: 2026, fmt: 'reel', imgs: ['2026-05'],
+    ganadores: [['Yesid López', 'C M E']],
+    texto: L('Mayo fue otra vez de Yesid, el MVP del mes: primero en cierres, en monto más alto y en expedientes ingresados.\n¡Felicitaciones, Yesid!',
+      'May belonged to Yesid again, the MVP of the month: first in closings, highest loan amount and files submitted.\nCongratulations, Yesid!',
+      'Maio foi de novo do Yesid, o MVP do mês: primeiro em fechamentos, maior valor de empréstimo e processos enviados.\nParabéns, Yesid!') },
   { fecha: '2026-05-09', m: 4, y: 2026, fmt: 'reel', imgs: [],
     ganadores: [['Yesid López', L('Cierres · Monto más alto · Expedientes', 'Closings · Highest loan amount · Files', 'Fechamentos · Maior valor · Processos')]],
     texto: L('Abril en modo Fórmula 1: Yesid lideró en todas las categorías, con más expedientes ingresados, más cierres y el monto más alto.\nSu ritmo y profesionalismo marcan el estándar para todo el equipo. ¡Felicitaciones, Yesid! A por el próximo mes.',
@@ -831,7 +837,7 @@ function renderPosts() {
     POSTS.filter((p) => grupo(p) === anio).sort((x, y) => y.fecha.localeCompare(x.fecha)).forEach((p) => {
       const c = el('article', 'card post');
       const h = el('div', 'post-head');
-      const w = el('div', 'when'); w.append(t().publicado(fechaLarga(p.fecha)), el('span', 'fmt', t().fmt[p.fmt])); h.append(w);
+      const w = el('div', 'when'); w.append(p.sinFecha ? t().sinFecha : t().publicado(fechaLarga(p.fecha)), el('span', 'fmt', t().fmt[p.fmt])); h.append(w);
       const hh = el('h3'); if (p.titulo || p.anual) hh.append(el('span', 'red', tituloPost(p))); else { hh.append(el('span', 'red', 'Top Producer '), mesAnio(p)); } h.append(hh);
       c.append(h, galeria(p));
       const ws = el('div', 'wins');
